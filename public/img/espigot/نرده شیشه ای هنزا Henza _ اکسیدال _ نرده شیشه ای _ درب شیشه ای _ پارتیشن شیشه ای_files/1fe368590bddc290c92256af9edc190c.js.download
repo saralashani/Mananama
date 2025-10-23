@@ -1,0 +1,2 @@
+(function($){"use strict";jQuery(window).load(function(){jQuery('header').removeClass('av_header_transparency')});jQuery(window).scroll(function(event){var scroll=$(window).scrollTop();if(scroll<=20){jQuery('header').addClass('trans_header')}else{jQuery('header').removeClass('trans_header')}})}(jQuery))
+;

@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Document</title>
+  <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="./public/css/main.css">
+  
+<style>
+
+  body,html{
+    margin: 0;
+    padding: 0;
+box-sizing: border-box;
+background-color: whitesmoke;
+  }
+
+
+.container,
+.row,
+.col-12, .col-sm-6, .col-md-4 {
+  background-color: transparent !important; /* حذف هر بک‌گراند رنگی */
+}
+
+
+  .hero-section{
+height: 550px;
+overflow: hidden;
+    position: relative;
+  }
+  .hero-section img{
+
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+  }
+
+
+
+
+
+
+
+
+  .hero-text{
+width: 500px;
+    position: absolute;
+    top: 70%;
+    left: 60%;
+    transform: translate(-50%, -50%);
+    color: whitesmoke;
+    text-align: center;
+    font-size: clamp(22px,5vw,65px);
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-weight: bold;
+    opacity: 0;
+    animation: fadelnUp 0.6s ease-out 1 forwards;
+    animation-delay: 0.5s;
+    
+  }
+
+    @keyframes fadelnUp{
+
+
+from{
+
+opacity: 0;
+transform: translate(-50%, 40%);
+
+}
+
+to{
+
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+  }
+
+
+
+
+
+      body {
+      background-color: #f8f9fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .menu-wrapper {
+      background-color: #dcdfe4; /* آبی لایت */
+      padding: 30px;
+      display: flex;
+      justify-content: center;
+
+      
+    }
+
+    .menu-box {
+      background-color: white;
+      overflow: hidden;
+      transition: height 0.4s ease;
+      width: 100%;
+      height: 60px;
+     text-align: right;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  
+      position: relative;
+     
+     
+      
+    }
+
+
+    .menu-box:not(.open) .menu-toggle:hover {
+  background-color: #eeeff1;
+}
+
+
+
+.menu-box.open .menu-toggle {
+  background-color: white;
+  color: black; /* یا هر رنگ دلخواه */
+  cursor: default; /* می‌تونی موس رو هم غیر فعال کنی */
+}
+    .menu-box.open {
+      height: 330px;
+      
+    }
+
+  
+    .menu-toggle {
+      
+      padding: 20px;
+      font-size: 16px;
+      background-color: rgb(255, 249, 249);
+      text-align: right;
+      cursor: pointer;
+      user-select: none;
+      width: 100%;
+   &:hover{
+
+    background-color: rgb(236, 236, 235);
+   }
+    }
+
+     .submenu-container {
+      padding: 10px;
+      display: none;
+      background-color: #ebeef1;
+     
+    }
+    .menu-box.open .submenu-container {
+      display: block;
+    }
+
+
+
+
+      .submenu-item {
+      padding: 10px 15px;
+      
+    padding: 10px 15px 10px 40px;
+      color: blue;
+      transition: background-color 0.3s ease;
+      text-align: right;
+      font-size: 14px;
+      
+      cursor: pointer;
+      
+   
+    }
+
+    .submenu-item:hover {
+     color: red;
+    }
+    @media (max-width: 576px) {
+      .menu-box {
+        padding: 0;
+      }
+
+      .submenu-container {
+        padding: 15px;
+      }
+    }
+ 
+
+
+
+ .avia_textblock{
+
+  width: 100%;
+  height: 300px;
+  direction: rtl;
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  
+  font-size: 16px;
+ 
+ }
+
+  .custom-img {
+      height: 290px;
+      object-fit: cover;
+      width: fit-content;
+    }
+
+
+    .text-right {
+  text-align: right;
+  direction: rtl;
+}
+
+ body {
+      direction: rtl;
+      text-align: right;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 16px;
+      
+    }
+    .custom-table th, .custom-table td {
+      text-align: center;
+      vertical-align: middle;
+     
+    }
+
+
+  .custom-table {
+      width: 100%;
+      margin-top: 40px; /* فاصله از متن بالا */
+      font-size: 12px;
+     
+    }
+
+    .custom-table thead th{
+      background-color: #466688; /* آبی Bootstrap */
+      color: white;
+      
+    }
+
+    .custom-table tbody tr:nth-child(even) {
+      background-color: #cddcf5; /* آبی روشن */
+      font-size: 14px;
+    }
+
+    .custom-table th,
+    .custom-table td {
+      text-align: center;
+      vertical-align: middle;
+      
+      
+    }
+
+
+            body {
+            direction: rtl; /* برای فارسی راست به چپ */
+            padding: 20px;
+        }
+        .section {
+            
+            margin-top: 40px;
+        }
+
+
+
+ body {
+            direction: rtl;
+            padding: 20px;
+            background-color: rgb(250, 248, 248); /* بک‌گراند صفحه سفید */
+        }
+        /* فقط بخش آبی */
+        .blue-section {
+            background-color: #e4e8ec; /* آبی روشن */
+            padding: 30px 20px;
+            
+        }
+        /* تیتر با خط کشیده */
+        .title-with-line {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 100px;
+        }
+        .title-with-line h2 {
+            margin: 0;
+            white-space: nowrap;
+            font-size: 15px;
+            font-weight: bold;
+           
+        }
+        .title-with-line .line {
+            flex-grow: 1;
+            height: 2px;
+            background-color: #e2e2e7; /* آبی تیره‌تر */
+        }
+
+        /* توضیحات */
+        .description {
+            margin-bottom: 100px;
+            font-size: 15px;
+            
+        }
+
+        /* سه عکس وسط‌چین */
+        .three-images {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+        .three-images img {
+            width: 300px;
+            
+            border-radius: 8px;
+            box-shadow: 0 0 6px rgba(0,0,0,0.1);
+            object-fit: cover;
+        }
+
+        /* بخش دو قسمتی پایین */
+        .bottom-section {
+             /* آبی روشن‌تر */
+            padding: 20px;
+            border-radius: 12px;
+        }
+        .bottom-section img {
+            width: 100%;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+        .bottom-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+            direction: rtl;
+        }
+        .bottom-list {
+            list-style-type: disc;
+           direction: rtl;
+          margin-bottom: 10px;
+            
+        }
+
+        /* ریسپانسیو */
+        @media (max-width: 767.98px) {
+            .title-with-line {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .title-with-line .line {
+                width: 100%;
+                margin-top: 5px;
+            }
+            .three-images {
+                justify-content: center;
+            }
+            .bottom-section .row {
+                flex-direction: column !important;
+            }
+            .bottom-section .col-md-6 {
+                max-width: 100% !important;
+            }
+            .bottom-section img {
+                margin-bottom: 100px;
+            }
+        }
+
+
+
+       body {
+      direction: rtl;
+      background-color: #f9f9f9;
+    }
+    .title-with-line {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start; /* تیتر سمت راست، خط سمت چپ (ولی چون راست‌چینه، خط سمت راست تیتر) */
+      gap: 20px; /* فاصله بین تیتر و خط */
+      margin-bottom: 0.5rem;
+    width: 100%;
+    }
+    .title-line {
+      width: 70%; /* طول خط */
+      height: 3px; /* ضخامت خط */
+    background-color: #e2e4e6;
+/* رنگ خط بوت‌استرپ آبی */
+     
+    }
+    .img-container img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+
+
+   body {
+      direction: rtl;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .blue-section {
+      background-color: #d5d9dd;
+     
+      padding: 50px 20px;
+    }
+    .numbered-list li {
+      margin-bottom: 10px;
+     
+    }
+    .img-fluid {
+      border-radius: 8px;
+    }
+
+
+
+
+    body {
+      direction: rtl;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+    }
+    .img-fluid {
+      border-radius: 8px;
+      max-width: 100%;
+      height: auto;
+    }
+    .text-right {
+      text-align: right !important;
+    }
+    .numbered-list li {
+      margin-bottom: 10px;
+    }
+    /* راست چین کردن ردیف عکس‌های 3 تایی */
+    .row.right-align {
+      justify-content: flex-end;
+    }
+
+
+
+
+body {
+      direction: rtl;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #ffffff;
+    }
+   
+    .no-list-style {
+      list-style: none;
+     padding-right: 20px;
+      margin-bottom: 2rem;
+      height: 200px;
+    }
+    .no-list-style li {
+      margin-bottom: 10px;
+    
+    }
+    
+
+ body {
+      background-color: white;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 2rem;
+      color: #333;
+    }
+
+    /* کانتینر تیتر + خط */
+    .title-container {
+      display: flex;
+      align-items: center;
+      margin-bottom: 2rem;
+      gap: 1rem;
+      max-width: 100%;
+    }
+
+    /* تیتر */
+    .title-container h5{
+      
+   
+     
+      white-space: nowrap;
+      margin-top: 20px;
+    }
+
+    /* خط مشکی بلند که کل عرض رو پر کنه */
+    .title-line {
+      flex-grow: 1;
+      font-weight: lighter;
+      background-color: rgb(221, 215, 215);
+      margin-top: 20px;
+      
+    }
+
+    /* عکس‌ها وسط چین در ردیف */
+    .img-box {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      cursor: pointer;
+      border-radius: 0.5rem;
+      overflow: hidden;
+      padding: 0.3rem;
+      transition: background-color 0.3s ease;
+      
+    }
+
+    /* فقط بک‌گراند سفید با opacity روی عکس هاور */
+    
+    .img-box img {
+      width: 100%;
+      height: auto;
+      border-radius: 0.5rem;
+      display: block;
+      transition: all 0.2s linear;
+    }
+
+    /* بزرگ شدن ملایم عکس روی هاور */
+    .img-box:hover img {
+      
+      background-color: whitesmoke;
+      opacity: 0.5;
+    }
+
+    .caption {
+      margin-top: 0.5rem;
+      font-size: 1rem;
+      color: #0c0b0b;
+      font-weight: bold;
+    }
+
+ 
+</style>
+
+</head>
+<body style="background-color: whitesmoke;">
+  
+<!-- start menu -->
+<div style="height: 150px;"></div>
+<!-- end menu -->
+
+
+
+<!-- start imghead and btn -->
+<div class="hero-section">
+<img src="./public/img/image.png" alt="">
+<div class="hero-text anime-text">
+  <h1>نرده شیشه ای اکسپوز یا روکار</h1>
+</div>
+</div>
+
+
+
+<div class="container my-4">
+
+
+  <div class="d-flex flex-column flex-md-row justify-content-between align-content-center text-center
+   text-md-start gap-2 my-4  text-md-start ">
+
+   <h3 class="order-1 order-md-0 fs-5" style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">نرده شیشه ای اکسپوز یا روکار (On-floor) + قیمت</h3>
+  <button class="btn btn-primary order-0 order-md-1" style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+مشاوره رایگان و ثبت سفارش    
+  </button>
+</div>
+</div>
+<!-- end imghead and btn -->
+<!-- start collapse -->
+
+
+
+<div class="menu-wrapper">
+  <div class="menu-box" id="menuBox">
+
+    <!-- فقط فهرست -->
+    <div class="menu-toggle" id="menuToggle">فهرست</div>
+
+    <!-- زیرمنوهای جدا -->
+    <div class="submenu-container">
+      <div class="submenu-item">شیشه های مناسب نرده شیشه ای اکسپوز</div>
+      <div class="submenu-item">پروفیل های نرده شیشه ای اکسپوز</div>
+      <div class="submenu-item">نرده شیشه ای روکار مدل ایزی گلس اسلیم</div>
+      <div class="submenu-item">نرده شیشه ای روکار مدل آکپا</div>
+      <div class="submenu-item">مراحل و جزئیات نصب نرده شیشه ای اکسپوز</div>
+      <div class="submenu-item">قیمت نرده شیشه ای اکسپوز</div>
+    </div>
+
+  </div>
+</div>
+<script>
+  const menuToggle = document.getElementById("menuToggle");
+  const menuBox = document.getElementById("menuBox");
+
+  menuToggle.addEventListener("click", () => {
+    menuBox.classList.toggle("open");
+  });
+</script>
+
+<!-- end collapse -->
+
+
+<div class="container mt-4">
+  
+  <!-- ✅ بخش متن -->
+  <div class="row">
+    <div class="col-12 text-right mb-4">
+      <h5>معرفی جان پناه شیشه ای رو کار یا اکسپوز</h5>
+<p>نرده شیشه ای اکسپوز به مدلی از نرده شیشه ای گفته می‌شود که پروفیل ها به صورت روکار بوده و قابل رویت می‌باشد. از نرده ی شیشه ای اکسپوز (روکار) به منظور ایجاد حفاظت در تراس، بالکن، روف گاردن و… استفاده می شود.</p>
+<p>شیشه به دلیل شفافیت، نور محیط را افزایش می دهد و ظاهری مدرن و زیبا به دکوراسیون داخلی و خارجی ساختمان می بخشد. به همین دلیل استفاده از انواع نرده شیشه ای در بالکن و راه پله افزایش یافته و در صنعت ساختمان سازی پیشرفته امروزی بسیار کاربرد دارد. حفاظ های شیشه ای بر خلاف تصورات اشتباه عده ای دارای مقاومت و استحکام بالا می باشد.</p>
+<p>به علت استفاده از متریال آلومینیومی ضد زنگ مناسب فضاهای باز و همچنین سرپوشیده می باشد. شما می‌توانید با انتخاب نرده شیشه ای مناسب برای پروژه ی خود ظاهری زیبا و حداکثر نور و دید را به ارمغان آورید. </p>    </div>
+  </div>
+
+  <!-- ✅ بخش عکس‌ها -->
+  <div class="row justify-content-center gy-4">
+    <div class="col-12 col-sm-6 col-md-4 d-flex justify-content-center">
+      <img src="./public/img/image.png3.png" class="img-fluid rounded custom-img" alt="عکس 1">
+    </div>
+    <div class="col-12 col-sm-6 col-md-4 d-flex justify-content-center">
+      <img src="./public/img/glass-railing-for-stairs-spigot.png" class="img-fluid rounded custom-img" alt="عکس 2">
+    </div>
+    <div class="col-12 col-sm-6 col-md-4 d-flex justify-content-center">
+      <img src="./public/img/Wholesale-High-Quality-Iron-Stai.png" class="img-fluid rounded custom-img" alt="عکس 3">
+    </div>
+  </div>
+
+</div>
+
+
+<div class="container mt-5">
+
+  <!-- ✅ بخش متن راست‌چین -->
+  <div class="mb-4">
+    <h5>قیمت نرده شیشه ای رو کار یا اکسپوز</h5>
+    <p>قیمت این نوع نرده مانند تمامی نرده ها به عوامل مختلفی مانند نوع پروفیل نگهدارنده، نوع شیشه،
+       هزینه نصب، هزینه حمل و نقل و… بستگی دارد.
+        شما می‌توانید در مقاله قیمت نرده شیشه ای تمام عوامل موثر در تعیین قیمت نهایی را بررسی نماییید و در آخر 
+      قیمت نهایی هر یک از نرده های شیشه ای را مشاهده کنید.</p>
+
+
+
+
+      <p>در ادامه به بررسی حدودی قیمت نرده شیشه ای روکار میپردازیم. قیمت های اعلام شده در <strong>تابستان1404</strong>
+      وجهت نصب نرده ها در <strong>تهران</strong>
+    میباشد .جهت دریافت قیمت دقیق این نوع نرده با توجه به پروژه خود با کارشناسان در تماس باشید.</p>
+  </div>
+
+  <!-- ✅ جدول وسط‌چین -->
+  
+
+  <!-- ✅ جدول وسط‌چین با عرض کامل و استایل سفارشی -->
+  <div class="table-responsive">
+    <table class="table table-bordered custom-table">
+      <thead>
+        <tr>
+          <th>نوع پروفیل</th>
+          <th>نوع شیشه</th>
+          <th>واحد</th>
+          <th>قیمت (تومان)</th>
+          
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>پروفیل آکپا</td>
+          <td >سکوریت 10 میلی متر/ 12 میلیمتر	</td>
+          <td>متر مربع</td>
+          <td>3.600.000 / 4.000.00</td>
+          
+        </tr>
+        <tr>
+          <td>پروفیل آکپا	</td>
+          <td>سکوریت لمینت 2 لایه 6 میلی متر/ 2 لایه 8 میلی متر</td>
+          <td>متر مربع</td>
+          <td>4.900.000 / 5.100.000</td>
+          
+        </tr>
+        <tr>
+          <td>پروفیل ایزی گلس اسلیم	</td>
+          <td>سکوریت 10 میلی متر/ 12 میلیمتر	</td>
+          <td>متر مربع</td>
+          <td>4.100.000 / 4.500.000</td>
+          
+        </tr>
+        <tr>
+          <td>پروفیل ایزی گلس اسلیم	</td>
+          <td>سکوریت لمینت 2 لایه 6 میلی متر/ 2 لایه 8 میلی متر	</td>
+          <td>متر مربع</td>
+          <td>5.400.000 / 5.600.000
+</td>
+          
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+
+
+
+
+
+ <div class="container">
+        <div class="section">
+            <h5 class="h4">شیشه های مناسب نرده شیشه ای اکسپوز
+</h5>
+<p>ضخامت و نوع شیشه های مناسب برای پروفیل حفاظ شیشه ای روکار بر اساس نوع کاربری انتخاب می‌شود.</p>
+<p>با توجه به کاربرد نرده شیشه ای در پروژه امکان نصب شیشه سکوریت تک لایه با حداقل ضخامت 10یا 12 میلی متر برای محل های کم تردد و کم خطر، و یا از شیشه های لمینت که از دولایه شیشه سکوریت 6 یا 8 میلی متر و 1.5 میلی متر طلق PVB بین دو لایه شیشه تشکیل شده برای مکان هایی که به ایمنی بیشتری نیاز دارند(مانند تراس ها و یا مکان های پرتردد)، استفاده می‌شود. همچنین می توان از شیشه های مختلف مانند شیشه های رنگی و یا ال ای دی دار استفاده نمود.
+
+</p>        </div>
+        <div class="section">
+            <h5 class="h4">پروفیل های نرده شیشه ای اکسپوز
+</h5>
+<p>در این سیستم پروفیل های آلومینیومی با آلیاژهایی با مقاومت بالا که به صورت اختصاصی برای این منظور طراحی و تولید شده اند، استفاده می شود.
+
+</p>        </div>
+        <div class="section">
+            <h5 class="h4"> انواع پروفیل ها
+</h5>
+<p>پروفیل های نرده شیشه ای روکار به دو صورت کلی وجود دارند:</p>
+
+<p>1.پروفیل های آکپا متشکل از قطعاتی که به صورت منقطع و با فواصل معین نصب می‌شوند. که اصطلاحا کامپوننت نامیده می‌شوند.
+</p>
+<p>2.پروفیل هایی که به صورت سرتاسری و یکپارچه نصب می‌شوند. مانند سیستم نرده شیشه ای اختصاصی شرکت اکسیدال به نام ایزی گلس اسلیم طراحی شرکت QRAILING آلمان
+که در ادامه به بررسی هر یک از این مدل ها میپردازیم.</p>
+
+</div>
+    </div>
+
+<div class="container">
+
+    <!-- بخش سفید بالای آبی -->
+    <p>اینجا می‌تونی محتوای دیگه صفحه باشه، بک‌گراندش سفیده.</p>
+    <p>مثلاً متن، عکس یا هر چیزی که نمی‌خوای آبی باشه.</p>
+
+    <!-- بخش آبی فقط اینجا -->
+    <div class="blue-section">
+
+        <!-- تیتر با خط کشیده -->
+        <div class="title-with-line">
+            <h5>نرده شیشه ای روکار مدل ایزی گلس اسلیم
+</h5>
+            <div class="line"></div>
+        </div>
+
+        <!-- توضیحات زیر تیتر -->
+        <p class="description">
+          در این مدل از نرده شیشه ای اکسپوز قطعات نگهدارنده به صورت یک قطعه سرتاسری ایزی گلس اسلیم، تهیه و با توجه به محل نصب و جزییات فنی ارائه شده از سوی کارخانه تولیدی مطابق ضوابط نصب می‌گردند.
+
+
+        </p>
+
+        <!-- سه عکس وسط صفحه -->
+        <div class="three-images">
+            <img src="./public/img/titr1.png" alt="عکس 1" />
+            <img src="./public/img/titr2.png" alt="عکس 2" />
+            <img src="./public/img/titr3.png" alt="عکس 3" />
+        </div>
+
+        <!-- بخش دو قسمتی پایین با عکس سمت راست و آیتم‌ها سمت چپ -->
+<!-- بخش دو قسمتی پایین -->
+<div class="bottom-section">
+  <div class="row align-items-center">
+    
+    <!-- لیست سمت راست (چسبیده به گوشه‌ی راست ستون خودش، ولی فاصله‌دار از عکس) -->
+    <div class="col-md-6 order-md-1 order-2 d-flex flex-column align-items-end pe-md-4">
+      <div class="w-100" style="max-width: 100%;">
+        <h5 class="bottom-title text-end">اجزا سیستم
+</h5>
+        <ul class="bottom-list text-end">
+          <li>پروفیل آلومینیومی ایزی گلس.</li>
+          <li>نوار های درزگیر.</li>
+          <li> قطعه گوه.</li>
+          <li> قطعه نشیمن شیشه.</li>
+          <li> درپوش های آلومینیومی.</li>
+          <li> پروفیل هندریل.</li>
+          <li> شیشه سکوریت یا سکوریت لمینت. </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- عکس سمت چپ -->
+    <div class="col-md-6 order-md-2 order-1">
+      <img src="./public/img/satr.png" alt="عکس سمت چپ" />
+    </div>
+
+  </div>
+
+    </div> <!-- پایان blue-section -->
+
+
+</div>
+
+<div class="container my-5 text-right">
+    <div class="title-with-line">
+      <h5 class="m-0">نرده شیشه ای روکار مدل آکپا</h5>
+      <div class="title-line"></div>
+    </div>
+    <p class="mb-4" style="font-size: 15px; padding-top: 30px; "> در این مدل از نرده شیشه ای اکسپوز، قطعات نگهدارنده (آکپا) به طول 15 و 30 سانتی تهیه و با توجه به محل نصب و جزییات فنی ارائه شده از سوی کارخانه تولیدی مطابق ضوابط نصب می‌گردند.
+
+      </p>
+
+    <div class="row justify-content-start g-4 img-container">
+      <div class="col-12 col-sm-6 col-md-4">
+        <img src="./public/img/001-2.png" alt="عکس 1" />
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <img src="./public/img/002-2.png" alt="عکس 2" />
+      </div>
+    </div>
+  </div>
+
+
+
+
+<section class="blue-section">
+    <div class="container text-end">
+
+      <!-- تیتر اول -->
+      <h5 class="mb-4"> اجزای سیستم حفاظ شیشه ای روکار</h5>
+
+      <!-- لیست شماره‌ای -->
+      <ol class="numbered-list pe-3">
+        <li>پروفیل آلومینیومی نگهدارنده شیشه.</li>
+        <li>گوه و اتصالات داخلی جهت فیکس نمودن شیشه.</li>
+        <li>پیچ ها و رول بولت ها جهت اتصال به سازه اصلی.</li>
+        <li>کاورهای آلومینیومی پروفیل.</li>
+        <li>درپوش های آلومینیومی جهت ابتدا و انتهای کار.</li>
+        <li>پروفیل هندریل.</li>
+      </ol>
+
+      <!-- متن زیر لیست -->
+      <p class="mt-4"> شیشه ها در نرده شیشه ای روکار توسط یک سری از اجزاء، اصطلاحا فیکس و یا مهار می شوند. این قطعات از جنس پلی آمید (نوعی پلاستیک فشرده) می‌باشند. که شامل قطعه نشیمن شیشه، قطعه گوه و قطعه نگه دارنده گوه می‌باشند.
+        
+      </p>
+      <p>قطعه نشیمن شیشه قبل از نصب شیشه داخل پروفیل ها قرار گرفته و شیشه بر روی آن قرار می‌گیرد. سپس قطعات مثلثی شکل یا گوه ها توسط ابزار مخصوص شیشه ها تحت فشار قرار می‌گیرند و شیشه را در محل خود فیکس می‌کنند.
+
+      </p>
+
+      <!-- تیتر دوم -->
+      <h5 class="mt-5">اجزا قطعه اصلی</h5>
+
+      <!-- عکس عرض کامل -->
+      <img src="./public/img/اجزا-1.png" alt="عکس" class="img-fluid mt-3 mb-5 w-100">
+
+      <!-- تیتر سوم -->
+      <h5>کاور پروفیل آلومینیومی</h5>
+
+      <!-- متن زیر تیتر سوم -->
+      <p class="mb-4">کاورهای آلومینیومی نیز به صورت سرتاسری بر روی قطعات نگهدارنده اصلی قرار می گیرند. این کاور ها در لبه بالایی خود دارای شیاری جهت قرار گیری نوار های درزگیر می‌باشند که وظیفه آبندی درز بین شیشه و پروفیل را بر عهده دارند. کاور ها در دو طرح متفاوت با لبه های منحنی و صاف موجود می باشند. و با امکان ایجاد رنگ های متنوع و فرم مورد نظر شما به طراحی شما اصالت و هویتی منحصر بفرد می‌بخشد.</p>
+
+      <!-- دو عکس راست‌چین جدا از هم -->
+      <div class="row justify-content-start g-4">
+        <div class="col-12 col-sm-6 col-md-4">
+          <img src="./public/img/01-tooshi-2.png" class="img-fluid" alt="عکس 1">
+        </div>
+        <div class="col-12 col-sm-6 col-md-4">
+          <img src="./public/img/02-tooshi-2.png" class="img-fluid" alt="عکس 2">
+        </div>
+      </div>
+
+      <!-- تیتر چهارم -->
+      <h5 class="mt-5">مشخصات فنی کاور پروفیل ها</h5>
+
+      <!-- سه عکس وسط‌چین جدا از هم -->
+      <div class="row justify-content-center text-center g-4 mt-3">
+        <div class="col-12 col-sm-6 col-md-4">
+          <img src="./public/img/1.png" class="img-fluid" alt="عکس 3">
+        </div>
+        <div class="col-12 col-sm-6 col-md-4">
+          <img src="./public/img/2.png" class="img-fluid" alt="عکس 4">
+        </div>
+        <div class="col-12 col-sm-6 col-md-4">
+          <img src="./public/img/3.png" class="img-fluid" alt="عکس 5">
+        </div>
+      </div>
+
+      <!-- تیتر پنجم -->
+      <h5 class="mt-5">درپوش انتهای پروفیل</h5>
+<p>از دیگر اجزای این محصول به درپوش ها میتوان اشاره نمود. درپوش ها در نقاط شروع و پایان توسط پیچ های مخصوص به پروفیل های نگهدارنده متصل میشوند. سپس در مرحله رنگ آمیزی کاور ها، به همان رنگ پوشش داده میشوند.
+
+</p>
+      <!-- دو عکس زیر تیتر پنجم -->
+      <div class="row justify-content-start g-4 mt-3">
+        <div class="col-12 col-sm-6 col-md-4">
+          <img src="./public/img/درپوش01i.png" class="img-fluid" alt="عکس 6">
+        </div>
+        <div class="col-12 col-sm-6 col-md-4">
+          <img src="./public/img/درپوش02i.png" class="img-fluid" alt="عکس 7">
+        </div>
+      </div>
+
+    </div>
+    </section>
+
+
+ <div class="container my-5 text-right">
+
+    <!-- تیتر و متن توضیح -->
+    <h5>مراحل و جزئیات نصب نرده شیشه ای اکسپوز</h5>
+    <p class="mb-4"> همانطور که از اسم این مدل پیداست بعد از اتمام کف سازی و نصب سنگ، سرامیک و… نصب و مورد استفاده قرار می‌گیرد. نکته ی قابل توجه در نصب این سیستم صاف و تراز بودن کف می باشد.
+
+</p>
+<p>ضخامت مناسب شیشه برای پروفیل نرده شیشه ای روکار بر اساس نوع کاربری انتخاب می شوند. امکان نصب شیشه سکوریت تک لایه با حداقل ضخامت 10 میلی متر برای محل های کم تردد و کم خطر، تا ضخامت 22 میلی متر مشکل از دولایه شیشه سکوریت 10 میلی متر و 1.5 میلی متر طلق PVB  بین دو لایه شیشه را فرآهم آورده است.
+
+</p>
+<p>جهت مشاهده آموزش تخصصی به مقاله آموزش نصب نرده شیشه ای روکار مراجعه نمایید</p>
+<p>طبق جداول فنی و تاییدیه های این محصول، قطعات نگهدارنده 15 سانتی (پروفیل ها) به صورت منقطع با حداکثر فاصله داخل به داخل 30 سانتی نسبت به یکدیگر بر روی زیر سازی نصب می‌شوند. قطعات نگهدارنده 30 سانتی نیز در محل حد فاصل دو جام شیشه نصب می‌شوند. به صورتی که هرکدام از شیشه ها توسط این قطعه مشترک به صورت مساوی تحت فشار قرار بگیرد.
+
+</p>
+<p>سپس شیشه ها توسط گوه ها در پروفیل ها فیکس و ثابت می‌شوند و در نهایت کاور و درپوش پروفیل ها با پیچ های مخصوص نصب می‌شوند.</p>
+
+    <!-- دو عکس راست چین کنار هم -->
+    <div class="row justify-content-start g-4 mb-5">
+      <div class="col-12 col-sm-6 col-md-4">
+        <img src="./public/img/slid1.png" alt="عکس 1" class="img-fluid" />
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <img src="./public/img/slide2.png" alt="عکس 2" class="img-fluid" />
+      </div>
+    </div>
+
+    <!-- تیتر لیست -->
+    <h3>مراحل نصب نرده شیشه ای اکسپوز</h3>
+
+    <!-- لیست 7 آیتم شماره‌دار راست چین -->
+    <ol class="numbered-list pe-3 mb-5">
+      <li>قرار دادن پروفیل ها با فاصله ی مشخص بر روی کف.</li>
+      <li>سوراخکاری و نصب انکر ها.</li>
+      <li>بستن پیچ ها و رگلاژ قطعات.</li>
+      <li>نصب قطعات نشیمن شیشه.</li>
+      <li>قرار دادن شیشه در محل خود و فیکس نمودن شیشه ها توسط گوه ها.</li>
+      <li>نصب کاور های دو طرف پروفیل و درپوش ها.</li>
+      <li>نصب پروفیل هندریل یا دست انداز بر روی شیشه.</li>
+    </ol>
+
+    <!-- گالری 7 عکس -->
+
+    <!-- 4 عکس اول کنار هم -->
+    <div class="row g-4 mb-3">
+      <div class="col-6 col-sm-3">
+        <img src="./public/img/im1.png" alt="عکس 1" class="img-fluid rounded" />
+      </div>
+      <div class="col-6 col-sm-3">
+        <img src="./public/img/im-2.png" alt="عکس 2" class="img-fluid rounded" />
+      </div>
+      <div class="col-6 col-sm-3">
+        <img src="./public/img/im-3.png" alt="عکس 3" class="img-fluid rounded" />
+      </div>
+      <div class="col-6 col-sm-3">
+        <img src="./public/img/im-4.png" alt="عکس 4" class="img-fluid rounded" />
+      </div>
+    </div>
+
+    <!-- 3 عکس بعدی راست چین -->
+    <div class="row left-align g-4">
+      <div class="col-6 col-sm-4 col-md-3">
+        <img src="./public/img/im-6.png" alt="عکس 5" class="img-fluid rounded" />
+      </div>
+      <div class="col-6 col-sm-4 col-md-3">
+        <img src="./public/img/im-7.png" alt="عکس 6" class="img-fluid rounded" />
+      </div>
+      <div class="col-6 col-sm-4 col-md-3">
+        <img src="./public/img/im-8.png" alt="عکس 7" class="img-fluid rounded" />
+      </div>
+    </div>
+
+  </div>
+
+
+
+ <section class="blue-section text-right">
+
+    <div class="container">
+
+      <!-- تیتر و متن اول -->
+      <h5>پروفیل هندریل چیست</h5>
+<p>هندریل یا دست انداز ریلی است که بر روی پایه، دیوار و یا نرده های شیشه ای نصب و ثابت می‌شود. از هندریل به عنوان تکیه گاه یا راهنما استفاده می‌شود تا در هنگام پیاده روی و بالا یا پایین رفتن از پله باعث حفظ تعادل شود.
+
+</p>
+<p>پروفیل هندریل های استفاده شده در نرده های شیشه ای از جنس آلومینیوم می‌باشد و مانند تصاویر زیر دارای انواع مختلفی می باشد که با توجه به نوع معماری قابل تغییر است.</p>
+      <!-- فاصله چند پیکسل -->
+      <div style="height: 30px;"></div>
+
+      <!-- تیتر دوم -->
+      <h5>مزایای هندریل آلومینیومی</h5>
+
+      <!-- لیست ۵ آیتم بدون شماره و دایره -->
+      <ul class="no-list-style">
+        <li>سبک بودن.</li>
+        <li> ضد زنگ بودن.</li>
+        <li> تنوع شکل و رنگ.</li>
+        <li> ماندگاری بالا مخصوصا در مناطق مرطوب (پنج برابر آهن و استیل).</li>
+        <li> قابل تعویض و بازیافت.</li>
+      </ul>
+
+      <!-- 3 عکس وسط چین -->
+      <div class="row justify-content-center g-4 mb-5">
+        <div class="col-12 col-sm-4 col-md-3">
+          <img src="./public/img/izi1.png" alt="عکس 1" class="img-fluid" />
+        </div>
+        <div class="col-12 col-sm-4 col-md-3">
+          <img src="./public/img/izi-2.png" alt="عکس 2" class="img-fluid" />
+        </div>
+        <div class="col-12 col-sm-4 col-md-3">
+          <img src="./public/img/izi-3.png" alt="عکس 3" class="img-fluid" />
+        </div>
+      </div>
+
+      <!-- تیتر سوم و متن -->
+      <h5>مزایای حفاظ شیشه ای اکسپوز</h5>
+<p> نرده های شیشه ای بدون اینکه مانع دید شما بشود نمایی شفاف ارایه می دهد. و همچنین ملاحظات امنیتی سیستم نرده شیشه ای روکار تحت نظر استاندارد های بین المللی شناخته شده ی کیفیت می‌باشد. این استاندارد ها شامل تحمل نیروی ضربه ای جانبی 150 کیلوگرم بر مترمربع برای منازل مسکونی و 300 کیلوگرم بر مترمربع برای محل های پر تردد و مجتمع های تجاری می باشد. که در طراحی و ساخت محصول کنترل گردیده و تاییده های لازم را دارا می باشند.</p>
+      <!-- تیتر چهارم و متن -->
+      <h5>نکات مهم هنگام نصب نرده شیشه ای روکار</h5>
+<p>نرده های شیشه ای روکار معمولا در زیر سازه خود به منظور داشتن محصول اجرا شده ی بدون ایرادات فنی و همچنین دارا بودن استحکام و ایستایی کافی نیاز به در نظر گرفتن پیش نیازهایی دارد.
+از جمله این پیش نیاز ها امکان داشتن یک پروفیل فولادی می باشد. در این صورت قطعات نگه دارنده بر روی پروفیل کار شده به راحتی نصب می شوند و از ایستایی و مقاومت محصول تا حد زیادی میتوان اطمینان حاصل نمود.
+</p>
+<p>در حالتی که پروفیل ها بر روی سنگ کف کار شوند، به دلیل اینکه معمولا این نوع سیستم ها در لبه بیرونی نصب می شوند امکان تخریب سنگ و یا عدم وجود ملات مناسب در زیر سنگ کار شده در لبه ها می باشد که تاثیر بسزایی در ایستایی نرده شیشه ای نصب شده خواهد داشت.با توجه به این موضوع که این نوع محصول تمام نیروی وارد به لبه بالایی شیشه ها را به کف انتقال می دهد.
+بررسی و انتخاب یک سیستم نصب مناسب و تجربه و دانش فنی کافی جهت نصب این نوع نرده شیشه ای، بسیار با اهمیت می باشد. معمولا در پروژه های مختلفی شاهد این موضوع بوده ایم که عدم وجود این عامل نارضایتی و هدر رفت سرمایه و وقت زیادی را به وجود آورده است.
+</p>
+<p>ما در شرکت اکسیدال با تجربه 10 ساله در این زمینه و انجام پروژه های متعدد و برجسته، تمام سعی و اهتمام خود را جهت ارائه بهترین و مطمئن ترین روش های را در این بخش را کرده ایم و دارای بهترین و متعهد ترین تیم های اجرایی در این زمینه هستیم.
+
+</p>
+<p>به منظور دریافت مشاوره و دیتیل های اجرایی هندریل های شیشه ای روکار می توانید با ما تماس حاصل فرمایید.
+
+</p>
+<p>برای بازدید از پروژه های در حال اجرا از صفحه اینستاگرام  بازدید فرمایید.</p>
+
+
+</div>
+
+    </div>
+
+
+
+
+
+
+
+
+
+
+ <div class="container">
+    <div class="title-container">
+      <h5>پروژه های نرده شیشه ای روکار</h5>
+      <div class="title-line"></div>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="img-box">
+          <img src="./public/img/دانشگاه-آزاد-تهران-شمال-حکیمیه-4.png" alt="عکس اول" />
+          <p class="caption">پروژه مجتمع آموزشی دانشگاه آزاد واحد تهران شمال</p>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="img-box">
+          <img src="./public/img/10-495x400.png" alt="عکس دوم" />
+          <p class="caption">پروژه مسکونی ساختمان کامران</p>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-md-4">
+        <div class="img-box">
+          <img src="./public/img/1-2-495x400.png" alt="عکس سوم" />
+          <p class="caption">پروژه ساختمان مسکونی قیطریه</p>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

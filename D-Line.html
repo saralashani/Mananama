@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.min.css">
+
+<style>
+ .menu-placeholder {
+      height: 150px; /* فقط ارتفاع ثابت */
+    }
+
+
+
+
+  
+    /* عکس تمام صفحه */
+    .full-image {
+  width: 100%;
+  height: 90vh;
+    background-image: url(./public/img/image.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover; 
+    
+      position: relative;
+    }
+
+   
+   .overlay-text {
+    position: absolute;
+    bottom: 70px; /* پایین */
+    left: 50px;   /* سمت چپ */
+    color: white;
+    font-weight: normal;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeMoveUp 1.5s ease forwards;
+    animation-delay: 1s; /* تاخیر ۱ ثانیه */
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  @keyframes fadeMoveUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .scale-on-hover {
+    transition: transform 0.5s ease;
+  }
+  .scale-on-hover:hover {
+    transform: scale(1.1);
+  }
+
+
+
+  @media (max-width: 576px) {
+  p.display-4 {
+    font-size: 1.75rem;
+  }
+}
+
+
+ .row.no-gutters {
+    margin-right: 0;
+    margin-left: 0;
+  }
+  .row.no-gutters > [class*='col-'] {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .image-container {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    height: 220px;
+  }
+
+
+
+  /* اسکیل عکس روی هاور */
+   .scale-img {
+      transition: transform 1s ease;
+      
+    }
+    .scale-img:hover {
+      transform: scale(1.1); /* بزرگ شدن هنگام هاور */
+    }
+
+
+
+      @font-face {
+        font-family: vazirmatn;
+        src: url(./public/font/Vazirmatn-Black.ttf);
+        src: url(./public/font/Vazirmatn-Bold.ttf);
+        src: url(./public/font/Vazirmatn-ExtraBold.ttf);
+        src: url(./public/font/Vazirmatn-ExtraLight.ttf);
+        src: url(./public/font/Vazirmatn-Light.ttf);
+        src: url(./public/font/Vazirmatn-Medium.ttf);
+        src: url(./public/font/Vazirmatn-Regular.ttf);
+        src: url(./public/font/Vazirmatn-SemiBold.ttf);
+        src: url(./public/font/Vazirmatn-Thin.ttf);
+        
+      }
+
+     
+   
+@font-face {
+  font-family: vazirgl;
+  src: url(./public/font/Vazirmatn-Regular.ttf);
+}
+
+   
+@font-face {
+  font-family: vazirbold;
+  src: url(./public/font/Vazirmatn-Bold.ttf);
+}
+     
+
+ 
+ 
+  
+ 
+  
+
+  
+</style>
+</head>
+<body dir="rtl">
+    
+
+<div class="menu-placeholder"></div>
+
+  <!-- عکس تمام صفحه با متن h1 سمت چپ -->
+  <div class="full-image">
+   
+    <h1 class="overlay-text"> نرده شیشه ای دی لاین D-Line
+
+
+</h1>
+  </div>
+
+
+<div class="container mt-5 pt-5">
+  <div class="row align-items-center justify-content-between flex-column  flex-md-row">
+    
+    <!-- سمت راست: عنوان -->
+    <div class="col-md-6 flex-column text-end mb-3 mb-md-0" style="font-family: vazirbold;">
+      <h1 class="h3" > نرده شیشه ای دی لاین D-Line
+ 
+</h1>
+    </div>
+    
+    <!-- سمت چپ: دکمه وسط‌چین در موبایل -->
+    <div class="col-md-6 flex-column text-start text-md-start text-center">
+      <a href="#" class="btn btn-primary px-4 py-2">
+        مشاوره رایگان و ثبت سفارش
+      </a>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+<div class="container-fluid bg-primary bg-opacity-10 py-5" style="margin-top: 50px;">
+  <div class="container text-right">
+    <h3 class="mb-3" style="font-family: vazirbold;"> معرفی سیستم حفاظ شیشه ای دی لاین
+
+</h3>
+<p class="mb-4" style="font-family: vazirgl; font-size: 15px;">  
+نرده شیشه ای دی لاین D-line یکی از انواع نرده های شیشه ای مانا نما می‌باشد که در هر محیطی، چه در محیط داخلی خانه و چه در فضای باز،کاربرد دارد و منظره چشم نوازی را ایجاد می کند. این سیستم با استفاده از پایه های خود که به شکل خطوط عمودی هستند علاوه بر زیبایی، امنیت و آرامش مورد انتظار را تامین می نماید. حفاظ شیشه ای دی لاین با استفاده از روش های اجرایی متنوع موجود، بسیار تطبیق پذیر با شرایط اجرایی متفاوت در پروژه ها می باشد.
+
+</p>
+    
+<p style="font-family: vazirgl; font-size: 15px;"> 
+با انتخاب این محصول با کیفیت و سبک، امن و با دوام می توانید فضای کاری، هتل، بالکن یا منزل خود را ایمن و محصور نمایید و زیبایی دو چندان به فضای کاری یا زندگی خود اضافه کنید.
+    </p>
+
+ 
+
+    <div class="container" style="margin-top: 30px;">
+    <div class="row g-3">
+      <div class="col-12 col-md-4">
+        <img src="./public/img/d-line/حفاظ شیشه ای 1.png" alt="عکس 3" class="img-fluid w-100 scale-img" />
+      </div>
+      <div class="col-12 col-md-4">
+        <img src="./public/img/d-line/حفاظ شیشه ای 2.png" alt="عکس 3" class="img-fluid w-100 scale-img" />
+      </div>
+    
+    </div>
+  </div>
+  </div>
+
+</div>
+
+  
+<div class="container">
+    <h5  style="vazirbold" class="mt-5" >مزایا</h5>
+   
+    <p class="mt-3" style="font-family: vazirgl;">از جمله ویژگی های نرده شیشه ای D-line استحکام و ایستایی فوق العاده آن می باشد، اتصالات با فرم بسیار زیبای صنعتی و در عین حال ظرافت خیره کننده خود ویژگی مقاومت و ایستایی بالا را نیز به این محصول اضافه نموده است.</p>
+    <p class="mt-3" style="font-family: vazirgl;">فرم مدولار و خطوط تکرار شونده یکی از ویژگی هایی است که معماران معمولا در فضا های مورد نظر خود به دنبال خلق آن هستند که این محصول با طراحی برتر و مدرن خود می تواند به ایجاد آن در فضای مورد نظر شما کمک کند.</p>
+    <h5 style="vazirbold" class="mt-5">مکان های مورد استفاده</h5>
+    <p class="mt-3" style="font-family: vazirgl;">با انتخاب این محصول با کیفیت، امن و با دوام می توانید فضای کاری، هتل، یا منزل خود را ایمن و محصور نمایید و زیبایی دو چندان به فضای کاری یا زندگی خود اضافه کنید.
+
+</p>
+<p style="font-family: vazirgl;">مکان های مورد استفاده عبارت اند از:</p>
+<div class="mt-2">تراس.</div>
+<div class="mt-2">راه پله.</div>
+<div class="mt-2">اطراف استخر.</div>
+<div class="mt-2">روف گاردن.</div>
+<div class="mt-2">بالکن.</div>
+</div>
+
+
+
+
+
+ 
+
+
+
+
+
+<div class="container-fluid  py-1">
+  <div class="container-fluid text-end  mb-4 p-5">
+
+
+ <h5 style="font-family: vazirbold; margin-top: 30px;margin-right: 20px; ">     اجزای سیستم جانپناه شیشه ای دی لاین
+ 
+
+</h5>
+
+<p style="font-family: vazirgl;margin-right: 20px;">
+    پایه بسیار ظریف و زیبای این سیستم که از یک تسمه فولادی به ضخامت 14 میلی متر و پهنای 55 میلی متر تشکیل شده است که متریال آن عمدتا استیل 304 می باشد که به خواست کارفرما می تواند فولادی به همراه رنگ پوششی الکترو استاتیک تهیه شود.
+
+</p>
+<p style="font-family: vazirgl; margin-right: 20px;">قطعات اتصال به شیشه نیز شامل قطعات اتصال نقطه ای و براکت ها اتصال به سازه اصلی در دو حالت نصب به صورت روکار و نصب در جداره جانبی از دیگر اجزای این محصول می باشند .
+
+</p>
+<div class="container m-3 p-3">
+  <div class="row">
+    <div class="col-12 col-md-4">
+      <img src="./public/img/d-line/اجزای سیستم دی لاین1.png"  alt="عکس 1" style="width: 350px ; height: 370px;"/>
+    </div>
+    <div class="col-12 col-md-4">
+      <img src="./public/img/d-line/اجزای سیستم دی لاین 2.png" alt="عکس 2" style="width: 350px ; height: 370px;" />
+    </div>
+    <div class="col-12 col-md-4">
+      <img src="./public/img/d-line/اجزای سیستم دی لاین 3.png"  alt="عکس 2" style="width: 350px ; height: 370px;" />
+    </div>
+    
+  </div>
+</div>
+<p class="mt-3" style="font-family: vazirgl;">قطعات استیل در سیستم نرده شیشه ای D-line با ظرافت بسیار بالایی تولید می شوند به نحوی که پس از اتمام عملیات تولید و پروسه ماشین کاری تمامی قطعات، پولیش کاری شده و پرداخت سطحی بسیار دقیقی قرار گرفته و سطحی کاملا یکدست و زیبا تولید می شود. پرداخت سطحی در دو حالت پرداخت براق و آینه ای شکل و سطحی در حالت پرداخت مات یا اصطلاحا خشدار ایجاد می گردد.
+
+</p>
+<p class="mt-2" style="font-family: vazirgl;">در حالت های سفارشی نیز پس از اتمام عملیات ماشین کاری قطعات با رنگ های پودری یا الکترواستایتک ، طبق کد های مورد نظر کارفرما پوشش داده می شوند که از کیفیت و تنوع و مقاومت بسیار بالایی برخوردار هستند .</p>
+
+
+ <div class="container-fluid  bg-primary bg-opacity-10 mt-5 py-4">
+  <div class="container-fluid text-end">
+    <!-- تیتر -->
+    <h3 class="mb-4" style="font-family: vazirbold;">مراحل و جزئیات نصب جانپناه D-line</h3>
+<p class="mt-3" style="font-family: vazirgl;">حالت های مختلفی جهت نصب این نوع حفاظ شیشه ای بر روی تراز کف وجود دارد، هنگام نصب ابتدا توسط گردبر های مشخصی حفره هایی داخل کف ایجاد می شود و پایه های نگهدارنده توسط گروت های سیمانی به صورت کامل شاقول و خطی کار گذاشته می شوند و سپس توسط یک قطعه کاور پوشش دهنده روی این حفره پوشانده می شود.
+
+</p>
+<p class="mt-3" style="font-family: vazirgl;">پس از نصب پایه ها و اتمام دوره زمانی مورد نیاز جهت فیکس شده گروت ، قطعات نگهدارنده شیشه بر روی پایه ها نصب شده. و در آخرین مرحله نیز شیشه ها و پروفیل دست انداز یا هندریل های نهایی نصب می شوند.</p>
+    <!-- 4 عکس کنار هم -->
+    <div class="row" >
+      <div class="col-12 col-md-4 py-3" >
+        <img src="./public/img/d-line/01-8.png" alt="عکس 1" class="img-fluid" style="width: 340px; height: 340px; ">
+      </div>
+      <div class="col-12 col-md-4 py-3">
+        <img src="./public/img/d-line/جزئیات نصب2.png" alt="عکس 2" class="img-fluid" style="width: 340px; height: 340px;">
+      </div>
+      <div class="col-12 col-md-4 py-3">
+        <img src="./public/img/d-line/جزئیات نصب3.png" alt="عکس 3"  class="img-fluid" style="width: 340px; height: 340px;">
+      </div>
+      <div class="col-12 col-md-4 py-3">
+        <img src="./public/img/d-line/جزئیات نصب4.png" alt="عکس 4" class="img-fluid"  style="width: 340px; height: 340px;">
+        
+      </div>
+      <div class="col-12 col-md-4 py-3">
+        <img src="./public/img/d-line/جزئیات نصب5.png" alt="عکس 4" class="img-fluid" style="width: 340px; height: 340px;" >
+      </div>
+   
+    </div>
+    <p class="mt-5" style="font-family: vazirgl;">شرکت مانا نما با تجربه ای در حدود 10 سال در زمینه اجرای سیستم های مدرن نرده های شیشه ای روش های مختلفی جهت نصب و اجرای این سیستم ها را به اجرا در آورده و در پروژه های متعدد خود در خدمت معماران و کارفرمایان خود تجربه و خدمتی ماندگار بر جا گذاشته است و از سرمایه های ماندگار این مجموعه تداوم همکاری با کارفرمایان گرامی می باشد که بی شک از مهمترین سرمایه های هر مجموعه ای می باشد.
+
+    </p>
+    <p class="mt-3" style="font-family: vazirgl;">به منظور دریافت مشاوره و دیتایل های اجرایی می توانید با ما تماس حاصل فرمایید.</p>
+<p class="mt-3" style="font-family: vazirgl;">برای بازدید از پروژه های در حال اجرا از صفحه اینستاگرام مانا نما بازدید فرمایید.
+
+
+</p>
+  </div>
+</div>
+
+
+
+  
+    <script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

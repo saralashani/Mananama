@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.min.css">
+
+    <style>
+ .menu-placeholder {
+      height: 150px; /* فقط ارتفاع ثابت */
+    }
+
+  
+    /* عکس تمام صفحه */
+    .full-image {
+  width: 100%;
+  height: 90vh;
+    background-image: url(./public/img/image.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover; 
+    
+      position: relative;
+    }
+
+   
+   .overlay-text {
+    position: absolute;
+    bottom: 70px; /* پایین */
+    left: 50px;   /* سمت چپ */
+    color: white;
+    font-weight: normal;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeMoveUp 1.5s ease forwards;
+    animation-delay: 1s; /* تاخیر ۱ ثانیه */
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  @keyframes fadeMoveUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .scale-on-hover {
+    transition: transform 0.5s ease;
+  }
+  .scale-on-hover:hover {
+    transform: scale(1.1);
+  }
+
+
+
+  @media (max-width: 576px) {
+  p.display-4 {
+    font-size: 1.75rem;
+  }
+}
+
+
+ .row.no-gutters {
+    margin-right: 0;
+    margin-left: 0;
+  }
+  .row.no-gutters > [class*='col-'] {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .image-container {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    height: 220px;
+  }
+
+
+
+  /* اسکیل عکس روی هاور */
+   .scale-img {
+      transition: transform 1s ease;
+      
+    }
+    .scale-img:hover {
+      transform: scale(1.1); /* بزرگ شدن هنگام هاور */
+    }
+
+
+
+
+     
+   
+@font-face {
+  font-family: vazirgl;
+  src: url(./public/font/Vazirmatn-Regular.ttf);
+}
+
+   
+@font-face {
+  font-family: vazirbold;
+  src: url(./public/font/Vazirmatn-Bold.ttf);
+}
+     
+</style>
+</head>
+<body dir="rtl">
+
+
+
+
+<div class="menu-placeholder"></div>
+
+  <!-- عکس تمام صفحه با متن h1 سمت چپ -->
+  <div class="full-image">
+   
+    <h1 class="overlay-text"> پله شیشه ای و نرده شیشه ای راه پله</h1>
+  </div>
+
+
+<div class="container mt-5 pt-5">
+  <div class="row align-items-center justify-content-between flex-column  flex-md-row">
+    
+    <!-- سمت راست: عنوان -->
+    <div class="col-md-6 flex-column text-end mb-3 mb-md-0 " style="font-family: vazirbold; color: rgb(95, 95, 153);">
+      <h1 class="h3" > پله شیشه ای و نرده شیشه ای راه پله 100% ایمن و مقاوم
+
+
+
+ 
+</h1>
+    </div>
+    
+    <!-- سمت چپ: دکمه وسط‌چین در موبایل -->
+    <div class="col-md-6 flex-column text-start text-md-start text-center">
+      <a href="#" class="btn btn-primary px-4 py-2">
+        مشاوره رایگان و ثبت سفارش
+      </a>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+<div class="container-fluid bg-primary bg-opacity-10 py-5" style="margin-top: 50px;">
+  <div class="container text-right">
+
+<p class="mb-4" style="font-family: vazirgl; font-size: 15px;">  
+پله شیشه ای یا Glass staircase یکی از زیباترین و جدید ترین موارد استفاده از شیشه به عنوان یک المان سازه ای می‌باشد. با توجه به استفاده روز افزون شیشه در صنعت ساختمان و اهمیت بیشتر شفافیت و ظرافت سازه های شیشه ای در طراحی و کانسپت های معماری محصولات این حوضه رو به گسترش و پیشرفت روز افزونی نموده است. نصب پله شیشه‌ ای دوبلکس، یکی از راه‌ هایی است که با قیمتی مناسب و مقرون به صرفه می‌تواند ظاهری مدرن و لاکچری به ساختمان ببخشد.
+</p>
+    
+
+<p class="mt-2" style="font-family: vazirgl;">
+پله های شیشه ای با شفافیت حداکثری و ایجاد کمترین حجم و تداخل دید ناظر در محیط های داخلی بهترین گزینه برای ساختمان های مدرن می‌باشد. شیشه های انتخاب شده جهت نصب در کف پلکان ها معمولا چندین لایه شیشه های سکوریت، لمینت به ضخامت مناسب و قابلیت بارگذاری مشخص می باشند که علاوه بر تامین ایمنی و بارگذاری اصطحکاک لازم جهت جلوگیری از سر خوردن افراد تامین گردد. تعداد لایه های شیشه سکوریت در هر پروژه متفاوت بوده و میزان تردد بستگی دارد.
+
+</p>
+
+
+
+    <div class="container mt-5" >
+    <div class="row g-3">
+      <div class="col-12 col-md-4" >
+        <img src="./public/img/pele shisheyi/pele1.png" alt="عکس 3" class="img-fluid " style="width: 400px;"/>
+      </div>
+      <div class="col-12 col-md-4">
+        <img src="./public/img/pele shisheyi/پله-معلق-شیشه-ای-1.png" alt="عکس 3" class="img-fluid " style="width: 400px;" />
+      </div>
+   
+
+
+      <div class="mt-3 py-5">
+        <h3 class="mb-2" style="font-family: vazirbold;">مکان های قابل استفاده</h3>
+<p class="mt-2" style="font-family: vazirgl; margin-left: 70px;">راه پله شیشه ای معمولا در ساختمان های مسکونی، اداری، ویلا های دوبلکس، نمایشگاه ها، فروشگاه های مدرن و… کاربری بسیاری دارند.
+
+</p>
+<p style="font-family: vazirgl;">این سری از محصولات با توجه به تنوع گوناگون اتصالات شیشه به سازه اصلی پلکان و طراحی های مختلف سازه نگهدارنده اصلی از حالات مختلف و پیچیدگی اتصالات بیشتری برخوردار هستند.
+
+</p>
+      </div>
+      <h3 class="mt-4" style="font-family: vazirbold;">مزایای استفاده از پله شیشه ای</h3>
+      <ul style="font-family: vazirgl;" class="mt-3">
+        <li>شفافیت حداکثری و ایجاد کمترین حجم و تداخل دید ناظر در محیط های داخلی.</li>
+        <li>امکان نصب ال ای دی و ایجاد نور پردازی در نرده و پله ها.</li>
+        <li>استحکام و ایستایی بسیار مناسب.</li>
+        <li>زیبایی و سادگی در قالب یک محصول کاملا حرفه ای.</li>
+        <li>تنوع محصولات و اتصالات و فرم پذیری بسیار زیاد سازه ها.</li>
+        <li>قابلیت نصب انواع مختلف نرده های شیشه ای، چوبی یا استیل.</li>
+      </ul>
+    </div>
+  </div>
+  </div>
+
+
+  <div class="container mt-4">
+      <!-- ردیف اول تصاویر -->
+      <div class="row">
+        <div class="col-lg-3 col-md-4 col-sm-6 col-12 mb-4">
+          <img src="./public/img/pele shisheyi/پله شیشه ای معلق1.png" class="img-fluid w-100" alt="تصویر ۱ ">      
+          </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 col-12 mb-4">
+          <img src="./public/img/pele shisheyi/پله شیشه ای معلق2.png" class="img-fluid w-100" alt="تصویر ۲ " >
+        </div>
+      
+      </div>
+ 
+    </div>
+
+</div>
+
+  
+
+
+
+
+
+
+
+
+ <div class="container-fluid py-4 " >
+  <div class="container-fluid text-end">
+   
+    <h3 class="mb-4" style="font-family: vazirbold;margin-right: 30px;">قیمت پله شیشه ای</h3>
+<p class="mt-3" style="font-family: vazirgl;margin-right: 30px; font-family: vazirgl;">قیمت پلکان شیشه ای مانند قیمت نرده های شیشه ای به عوامل مختلفی بستگی دارد. از جمله مهم ترین عوامل میتوان به موارد زیر اشاره کرد:</p>
+
+<ul  style="font-family: vazirgl;">
+    <li class="mt-2">نوع شیشه.</li>
+    <li class="mt-2">نوع پروفیل و یراق آلات.</li>
+    <li class="mt-2">مکان پروژه.</li>
+    <li class="mt-2">هزینه حمل و نقل.</li>
+    <li class="mt-2">تعداد پلکان.</li>
+</ul>
+    <div class="p-3" >
+    <h3 style="font-family: vazirbold;">امنیت پلکان شیشه ای</h3>
+    <p style="font-family: vazirgl;">شیشه های کف پله باید توانایی تحمل وزن و فشار عمودی را داشته باشد. و با توجه به این موضوع، در پروژه ها از شیشه های لمینت استفاده می شود. معمولا جهت ایمنی بیشتر کف پله از ۲ تا ۳ لایه شیشه لمینت شده با ضخامت مختلف استفاده می شود.
+
+    </p>
+    <p style="font-family: vazirgl;">شیشه های لمینت از دو لایه شیشه سکوریت با ضخامت دلخواه و یک لایه طلق میانی PVB با اندازه 1.52 میلی متری تشکیل شده اند و دارای مقاومت و ایمنی بسیار بالایی هستند. شیشه های سکوریت لمینت پس از شکست به قطعات ریزی تبدیل می شوند که به دلیل قرار گیری یک لایه طلق PVB در سر جای خود حبس شده و ریزشی نخواهند داشت، تکه های خورد شده شیشه دارای لبه های گرد می‌باشد و باعث بریدگی نمی‌شود.
+
+    </p>
+    <p style="font-family: vazirgl;">بیشتر بخوانید: تفاوت شیشه سکوریت با شیشه لمینت و معمولی</p>
+     
+    </div>
+<div class="p-3">
+        <h3 style="font-family: vazirbold;">ارتفاع استاندارد نرده و پله شیشه ای</h3>
+    <p style="font-family: vazirgl;">ارتفاع پله و نرده راه پله شیشه ای بستگی به محل و اشخاص استفاده کننده دارد و اندازه استاندارد پله ها باید به گونه ای باشد که در هر مکانی و متناسب با سنین خاص بتوانند به راحتی از پله ها رفت و آمد کنند و ارتفاع نرده باید به گونه ای باشد که خطر سقوط به ویژه در کودکان وجود نداشته باشد . در حالت کلی و استاندارد ارتفاع نرده شیشه ای پله بین 90 تا 110 سانتی متر می‌باشد.(بر اساس ضوابط آتشنشانی ارتفاع استاندارد برای ساختمان ها 110 سانتی متر می‌باشد)</p>
+    <p style="font-family: vazirgl;">ارتفاع استاندارد پله ها نیز بین 18 تا 20 سانتی متر می‌باشد.(ارتفاع پله ها در داخل ساختمان های مسکونی و ویلا های دوبلکس می‌تواند کمتر از این مقدار نیز باشد) و عرض پله ها در حالت استاندارد 120 سانتی متر و کف پله ها بین 30 تا 35 سانتی متر می‌باشد.
+
+    </p>
+</div>
+
+  </div>
+</div>
+
+
+
+
+<div class="container-fluid my-4">
+  <div class="row bg-primary bg-opacity-25 g-0">
+    
+    <!-- بخش متن سمت چپ -->
+    <div class="col-md-6 d-flex flex-column justify-content-center p-5" >
+      <h5 style="font-family: vazirbold;" >  پروژه ها</h5>
+      <p style="font-family: vazirgl;" class="mt-2">راه پله شیشه ای کارخانه سن ایچ یکی از پروژه های اجرا شده توسط مجموعه مانا نما می‌باشد.</p>
+      <p style="font-family: vazirgl;">گروه فنی مهندسی مانا نما در پروژه کارخانه سن ایچ طبق درخواست کارفرما در قسمت ورودی بخش مدیریت به منظور اتصال لابی ورودی به طبقه اول اقدام به تولید و نصب یک دستگاه پلکان با کف شیشه های تمام شیشه ای و نرده های شیشه ای نمود.
+
+      </p>
+      <p style="font-family: vazirgl;">شیشه به کار رفته در کف شیشه های این پلکان ها از نوع سکوریت لمینت می باشد.که از دو لایه شیشه 12 میلی متری طرح سندبلاست دات یا نقطه ای تشکیل شده. این مدل شیشه سندبلاست دارای اصطکاک کافی برای جلوگیری از سر خوردن افراد می باشد.
+
+      </p>
+    </div>
+
+    <!-- بخش تصویر سمت راست -->
+    <div class="col-md-6 d-flex justify-content-center align-items-center p-5">
+      <img src="./public/img/pele shisheyi/پله شیشه ای پروژه.png" alt="تصویر" class="img-fluid w-100 h-auto" style="max-height: 300px; object-fit: contain;">
+    </div>
+  </div>
+</div>
+
+
+<div class="container p-3" style="height: 80vh;">
+
+    <h4 style="font-family: vazirbold;" >نرده شیشه ای راه پله</h4>
+    <p style="font-family: vazirgl;" class="mt-2">امکان نصب انواع مختلف نرده مانند نرده شیشه ای، نرده چوبی و… بر روی پله ها وجود دارد. اما نصب نرده شیشه ای بر روی پله ها باعث چشم نوازی و زیبایی بیشتر پلکان شیشه ای می شود. تقریبا از تمامی مدل های نرده شیشه‌ای مانا نما می‌توان برای راه پله نیز استفاده کرد اما نرده های اسپیگات، فیکس پوینت، و هنزا از بهترین گزینه ها برای اینکار می‌باشند. زیرا مدل های دیگر نرده به زیر سازی یا فضای زیاد جهت نصب احتیاج دارند به عنوان مثال نرده های اکسپوز و دفنی به فضای کافی در کنار پله نیاز دارند تا پروفیل ها در آن قسمت نصب شوند. شما می‌توانید با توجه به نوع دکوراسیون و متریال استفاده شده در پروژه خود یکی از مدل ها را انتخاب کنید.
+
+    </p>
+    <p style="font-family: vazirgl;" class="mt-2">جهت دریافت اطلاعات بیشتر به صفحه نرده شیشه ای پله مراجعه کنید.</p>
+    <p style="font-family: vazirgl;" class="mt-2">گروه فنی و مهندسی مانا نما امکان انجام کلیه مراحل ساخت پلکان شیشه ای مورد نظر شما شامل مراحل طراحی و محاسبات بارگذاری، تولید انواع اتصالات اختصاصی قطعات شیشه و سازه فولادی پلکان در فرم ها و حالات گوناگون را دارا می باشد.و با تجربه ای در حدود 10 سال در زمینه اجرای سیستم های مدرن نرده های شیشه ای روش های مختلفی جهت نصب و اجرای این سیستم ها را به اجرا در آورده و در پروژه های متعدد خود در خدمت معماران و کارفرمایان خود تجربه و خدمتی ماندگار بر جا گذاشته است و از سرمایه های ماندگار این مجموعه تداوم همکاری با کارفرمایان گرامی می باشد که بی شک از مهمترین سرمایه های هر مجموعه ای می باشد .
+
+    </p>
+    <p style="font-family: vazirgl;" class="mt-2">به منظور دریافت مشاوره و دیتایل های اجرایی می توانید با ما تماس حاصل فرمایید.
+
+</p>
+<p style="font-family: vazirgl;" class="mt-2">برای بازدید از پروژه های در حال اجرا از صفحه اینستاگرام مانا نما بازدید فرمایید.
+
+</p>
+</div>
+
+
+
+
+
+
+    <script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.min.css">
+
+
+
+
+
+
+
+
+
+
+
+
+    <style>
+ /* شروع استایل نرده شیشه ای دفنی  */
+
+
+
+
+ /* جای خالی برای منو */
+    .menu-placeholder {
+      height: 150px; /* فقط ارتفاع ثابت */
+    }
+    /* عکس تمام صفحه */
+    .full-image {
+  width: 100%;
+  height: 90vh;
+    background-image: url(./public/img/page2.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover; 
+    
+      position: relative;
+    }
+
+   
+   .overlay-text {
+    position: absolute;
+    bottom: 70px; /* پایین */
+    left: 50px;   /* سمت چپ */
+    color: white;
+    font-weight: normal;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeMoveUp 1.5s ease forwards;
+    animation-delay: 1s; /* تاخیر ۱ ثانیه */
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  @keyframes fadeMoveUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .scale-on-hover {
+    transition: transform 0.5s ease;
+  }
+  .scale-on-hover:hover {
+    transform: scale(1.1);
+  }
+
+
+
+  @media (max-width: 576px) {
+  p.display-4 {
+    font-size: 1.75rem;
+  }
+}
+
+
+ .row.no-gutters {
+    margin-right: 0;
+    margin-left: 0;
+  }
+  .row.no-gutters > [class*='col-'] {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .image-container {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    height: 220px;
+  }
+
+  .image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+    border-radius: 0;
+    display: block;
+  }
+
+  /* اسکیل عکس روی هاور */
+  .image-container:hover img {
+    transform: scale(1.1);
+  }
+
+  /* دکمه داخل عکس، پایین، مخفی تا هاور */
+  .image-btn {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* نمایش دکمه روی هاور */
+  .image-container:hover .image-btn {
+    opacity: 1;
+    pointer-events: auto;
+  }
+ 
+
+
+
+
+
+
+
+     @font-face {
+        font-family: vazirmatn;
+        src: url(./public/font/Vazirmatn-Black.ttf);
+        src: url(./public/font/Vazirmatn-Bold.ttf);
+        src: url(./public/font/Vazirmatn-ExtraBold.ttf);
+        src: url(./public/font/Vazirmatn-ExtraLight.ttf);
+        src: url(./public/font/Vazirmatn-Light.ttf);
+        src: url(./public/font/Vazirmatn-Medium.ttf);
+        src: url(./public/font/Vazirmatn-Regular.ttf);
+        src: url(./public/font/Vazirmatn-SemiBold.ttf);
+        src: url(./public/font/Vazirmatn-Thin.ttf);
+        
+      }
+
+      @font-face {
+        font-family: vazirmn;
+        src: url(./public/font/Vazirmatn-SemiBold.ttf);
+      }
+   
+@font-face {
+  font-family: vazirgl;
+  src: url(./public/font/Vazirmatn-Regular.ttf);
+}
+
+      @font-face {
+        font-family: vazirexlght;
+        src: url(./public/font/Vazirmatn-ExtraLight.ttf);      }
+@font-face {
+  font-family: vazirbold;
+  src: url(./public/font/Vazirmatn-Bold.ttf);
+}
+     
+
+@font-face {
+  font-family: vazirblack;
+  src: url(./public/font/Vazirmatn-Black.ttf);
+}
+
+
+
+
+@font-face {
+  font-family: vazirmedium;
+  src: url(./public/font/Vazirmatn-Medium.ttf);
+}
+
+
+@font-face {
+  font-family: vazirlight;
+  src: url(./public/font/Vazirmatn-ExtraLight.ttf);
+}
+
+
+
+
+
+ .title-with-line {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem; /* فاصله بین خط و متن */
+    }
+    .line-light {
+      flex-grow: 1; /* خط تا آخر فضا کشیده میشه */
+      height: 2px; /* ضخامت خط */
+      background-color: #ddd; /* رنگ خیلی لایت خاکستری */
+      border-radius: 1px;
+    }
+</style>   
+</head>
+
+
+
+<body class="text-end" style="direction: rtl;">
+    
+
+
+   
+<!-- جای خالی منو -->
+  <div class="menu-placeholder"></div>
+
+  <!-- عکس تمام صفحه با متن h1 سمت چپ -->
+  <div class="full-image">
+   
+    <h1 class="overlay-text" > نرده شیشه ای توکار </h1>
+  </div>
+
+
+<div class="container mt-4" style="font-weight: bold;">
+  <div class="d-flex flex-wrap    gap-2">
+    <!-- لینک‌های مسیر -->
+    <div class="breadcrumb-links d-flex ">
+      <a href="#" class="text-decoration-none text-primary">خانه</a>
+      <span class="mx-1">/</span>
+      <a href="#" class="text-decoration-none text-primary">محصولات</a>
+      <span class="mx-1">/</span>
+      <a href="#" class="text-decoration-none text-primary">نرده شیشه‌ای</a>
+    </div>
+
+    <!-- متن ادامه‌ی مسیر -->
+    <div class="text-muted small" >
+      نرده شیشه‌ای دفنی | فریم لیس | توکار + قیمت
+    </div>
+  </div>
+</div>
+
+
+
+
+<div class="container mt-5 pt-5">
+  <div class="row align-items-center justify-content-between flex-column flex-md-row">
+    
+    <!-- سمت راست: عنوان -->
+    <div class="col-md-6 text-end mb-3 mb-md-0">
+      <h1 class="h3" style="font-family: vazirbold;">نرده شیشه‌ای توکار یا دفنی فریم لس + قیمت</h1>
+    </div>
+    
+    <!-- سمت چپ: دکمه وسط‌چین در موبایل -->
+    <div class="col-md-6 text-start text-md-start text-center">
+      <a href="#" class="btn btn-primary px-4 py-2">
+        مشاوره رایگان و ثبت سفارش
+      </a>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+<div class="container-fluid bg-primary bg-opacity-10 py-5" style="margin-top: 50px;">
+  <div class="container text-right">
+    <h3 class="mb-3" style="font-family: vazirbold;">معرفی سیستم نرده یا حفاظ شیشه ای توکار | In-floor</h3>
+    <p class="mb-4" style="font-family: vazirgl; font-size: 15px;">نرده شیشه ای توکار یا هندریل شیشه ای دفنی یکی از زیباترین و مدرن ترین مدل های نرده های شیشه ای مانا نما می‌باشد زیرا این مدل از جان پناه یا نرده شیشه ای کاملا به صورت فریم لس می‌باشد و پروفیل های اختصاصی از متریال آلومینیوم به گونه ای طراحی و تولید شده اند که به صورت مخفی یا توکار داخل تراز کف قرار می گیرد. از جمله مزایا و ویژگی های متمایز این مدل مخفی بودن قطعات نگهدارنده شیشه می باشد که این امکان را فرآهم می نماید تا طراحی به صورت ساده تر و مینیمال تر به نظر آید و به همین دلیل نظر معماران و طراحان را تا حد زیادی جلب می نماید.
+
+    </p>
+    <p style="font-family: vazirgl;">جهت نصب نرده شیشه ای یک پروفیل ناودانی شکل سرتاسری به عنوان پروفیل راهنما در مراحل اولیه و قبل از کف سازی در ابتدا داخل کف قرار گرفته که به عنوان راهنمای تراز کف برای اکیپ های بنایی و … نیز می باشد ، از این پروفیل به عنوان گاتر نیز استفاده می شود و با دیتیل های بسیار مناسب می توان از این پروفیل جهت جمع آوری آب های موجود استفاده نمود.
+
+    </p>
+    <p style="font-family: vazirgl;">با توجه به کاربرد انواع نرده شیشه ای در پروژه می‌توان از شیشه های سکوریت با ضخامت 10، 12 یا 15 میلی متر استفاده کرد. همچنین می‌توان از شیشه های سکوریت لمینت که شامل دولایه شیشه سکوریت 6 میلی متری و طلق لمینت مابین حدودا 1.5 میلی متری استفاده کرد، این شیشه ها ظرفیت باربری بیشتری نسبت به شیشه های معمولی دارند و زیبایی و امنیت را برای پروژه به ارمغان می‌آورند.
+
+    </p>
+
+    <div class="animated-image mx-auto" style="width: 350px; height: 350px; overflow: hidden; margin-top: 20px;">
+      <img src="./public/img/hvr-img.png" alt="عکس متحرک" class="img-fluid scale-on-hover" />
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+<div class="container my-4">
+  <h3 style="font-family: vazirbold;">قیمت نرده شیشه ای توکار یا دفنی</h3>
+  <p style="font-family: vazirgl;">قیمت نرده شیشه ای توکار نیز مانند تمامی نرده ها به عوامل مختلفی مانند نوع پروفیل نگهدارنده، نوع شیشه، هزینه نصب، هزینه حمل و نقل و … بستگی دارد. شما می‌توانید در مقاله قیمت نرده شیشه ای، قیمت نهایی هر یک از نرده های شیشه ای را مشاهده کنید و عوامل موثر در تعیین قیمت نهایی را بررسی نمایید.
+
+  </p>
+  <p style="font-family: vazirgl;">در ادامه به بررسی حدودی قیمت نرده شیشه ای دفنی میپردازیم. قیمت های اعلام شده در تابستان 1404 و جهت نصب نرده ها در تهران میباشد. جهت دریافت قیمت دقیق این نوع نرده با توجه به پروژه خود با کارشناسان مانا نما در تماس باشید.
+
+  </p>
+
+  <table class="table w-100 table-bordered ">
+    <thead class="bg-primary text-white" style="font-family: vazirgl;">
+      <tr>
+        <th style="background-color:rgb(9, 112, 140); color: whitesmoke; font-size: 14px;">نوع پروفیل</th>
+        <th style="background-color:rgb(9, 112, 140); color: whitesmoke; font-size: 14px;">نوع شیشه</th>
+        <th style="background-color:rgb(9, 112, 140); color: whitesmoke; font-size: 14px;">واحد</th>
+        <th style="background-color:rgb(9, 112, 140); color: whitesmoke; font-size: 14px;"> قیمت (تومان)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="color: #838181; font-weight: bold; font-size: 12px;">پروفیل آکپا</td>
+        <td style="color:#838181 ;font-weight: bold; font-size: 12px;">سکوریت 10 میلی متر/ 12 میلیمتر</td>
+        <td style="color:#838181 ;font-weight: bold; font-size: 12px;"> متر مربع</td>
+        <td style="color:#838181 ;font-weight: bold; font-size: 12px;">3.600.000 / 4.000.000</td>
+      </tr>
+      <tr>
+        <td style="font-weight: bold; font-size: 12px; color: #444040">پروفیل آکپا</td>
+        <td style="font-weight: bold; font-size: 12px; color: #444040" >سکوریت لمینت 2 لایه 6 میلی متر/ 2 لایه 8 میلی متر</td>
+        <td style="font-weight: bold; font-size: 12px; color: #444040">متر مربع</td>
+        <td style="font-weight: bold; font-size: 12px; color: #444040;">4.900.000 / 5.100.000</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+
+
+<div class="container-fluid bg-primary bg-opacity-10 py-5">
+  <div class="container text-end">
+    <h3 class="mb-1" style="font-family: vazirbold;"> نکات مهم و قابل توجه هنگام نصب نرده شیشه ای توکار</h3>
+    <p class="mb-1" style="font-family: vazirgl;">آب بندی در سیستم نرده شیشه ای توکار بسیار مهم و حیاتی می‌باشد و حتما باید به این مورد قبل از هر گونه اقدام به کف سازی و اجرای پوشش نهایی توجه نمود. چرا که معمولا در این مدل ها، آب به راحتی از بین شیشه و نوار های آب بندی عبور کرده و به گاتر یا پروفیل U شکل می ریزد و انتقال این آب از کف شور و تخلیه آن مورد مهمی می باشد که باید پیش بینی های لازم جهت این مورد در نظر گرفته شود.
+
+    </p>
+
+    <p style="font-family: vazirgl;">ارتفاع یا عمق مناسب و مورد نیاز جهت نصب نرده شیشه ای توکار یا دفنی تقریبا  16 سانت می‌باشد و عرض پروفیل ها نیز 10 سانت می‌باشد. جهت نصب اصولی و ایجاد ایستایی کافی و اجرایی دقیق و تمیز نیاز می باشد که یک زیر سازی فولادی جهت نشیمن پروفیل های آلومینیومی اجرا گردد که حدود 5 تا 6 سانتی متر فضا برای این منظور باید در نظر گرفته شود و پس از آن 10 سانتی ارتفاع پروفیل نگهدارنده شیشه می باشد که در مجموع 16 سانتی متر عمق کف سازی مورد نیاز می‌باشد.
+
+    </p>
+    <p style="font-family: vazirgl;">پروفیل های آلومینیومی با آلیاژهایی با مقاومت بالا که به صورت اختصاصی برای کنترل و انتقال نیروی وارده به نرده شیشه ای طراحی و تولید شده اند. و بر روی کف با روش های مختلفی نصب می شوند. طول قطعات اصلی نگهدارنده شیشه به صورت 15 و 30 سانتی تهیه و با توجه به محل نصب و جزییات فنی ارائه شده از سوی کارخانه تولیدی هندریل های شیشه ای، مطابق ضوابط نصب می گردند.
+
+    </p>
+
+    <h5 class="mb-1" style="font-family: vazirbold;">جزئیات نصب نرده شیشه ای توکار</h5>
+    <p class="mb-1" style="font-family: vazirgl;">دیتیل های نصب مختلفی جهت اجرای نرده ی تمام شیشه ای توکار یا دفنی وجود دارد که اجرای یک پروفیل فولادی در محل نصب نرده های شیشه ای مناسب ترین و اصولی ترین روش می‌باشد، همچنین به منظور تامین استحکام و ایستایی کافی این زیر سازی فولادی نیاز به نصب مهارها و دستک هایی به فواصل مشخص و دقت اجرایی بالایی دارد که معمولا به دلیل حساسیت آن، این بخش توسط نیرو های متخصص ما به اجرا در می آید.
+
+    </p>
+
+    <p style="font-family: vazirgl;"> طبق جداول فنی و تاییدیه های این نرده های شیشه ای، قطعات نگهدارنده 15 سانتی به صورت منقطع با حداکثر فاصله داخل به داخل 30 سانتی نسبت به یکدیگر بر روی زیر سازی نصب می شوند. قطعات نگهدارنده 30 سانتی نیز در محل حد فاصل دو جام شیشه نصب می شوند به صورتی که هرکدام از شیشه ها توسط این قطعه مشترک به صورت مساوی تحت فشار قرار بگیرد. با توجه به این که در نرده های تمام شیشه ای مانند سیستم نرده شیشه ای دفنی یا توکار، تمام نیروی وارده به شیشه توسط شیشه به سازه نگهدارنده انتقال داده می شود بایستی حتما از شیشه ها ایمنی استفاده نمود.
+
+    </p>
+
+    <p style="font-family: vazirgl;">این مورد برای فضاهای کم تردد و سبک حداقل ضخامت شیشه 12 میلی متر می باشد که باید از شیشه های سکوریت شده استفاده شود و همچنین برای محل های عمومی و ساختمان های مسکونی جهت بالکن های بیرونی طبق ظوابط آتش نشانی استفاده از شیشه سکوریت و لمینیت الزامی می‌باشد و همچنین ارتفاع تمام شده این نرده ها می‌بایست حداقل 110 سانتی متر درنظر گرفته شود.
+
+    </p>
+    <h5 class="mb-1" style="font-family: vazirbold;">مزایای استفاده از نرده شیشه ای توکار</h5>
+    <p style="font-family: vazirgl;">    کاور های درپوش و هندریل های روی شیشه که در مرحله آخر پس از نصب شیشه نصب می‌گردند، امکان ایجاد رنگ ها و طیف های مختلف آنادایز و رنگ های الکترواستاتیک را دارند و می‌توانید با توجه به طراحی و نیاز پروژه رنگ مورد نظر خود را انتخاب نمایید.
+</p>
+    <p  style="font-family: vazirgl;"> جان‌ پناه شیشه ای از نظر استقامت و ایستایی در جایگاه ویژه‌ای قرار دارد و بیشترین فشار و ضربه را متحمل می‌شود. استانداردهای ایمنی برای هندریل شیشه‌ای متفاوت هستند. بر طبق استانداردهای اروپایی، جان پناه شیشه‌ ای برای منازل مسکونی باید نیروی ضربات جانبی تا 150 کیلوگرم بر مترمربع و برای محیط‌ های پرتردد برابر نهایتا تا 300 کیلوگرم بر متر مربع را تحمل کنند.</p>
+  </div>
+</div>
+
+
+
+
+
+
+
+  <div class="container">
+    <div class="text-end mb-2 p-3">
+      <h5 style="font-family: vazirbold;">اجزای سیستم حفاظ و جان پناه شیشه ای دفنی</h5>
+      <div style="font-family: vazirgl;">
+        <div>1. پروفیل ناودانی شکل آلومینیومی به عنوان راهنما و گاتر.</div>
+        <div>2.  قطعات آلومینیومی اصلی نگهدارنده شیشه.</div>
+        <div>3. گوه و اتصالات داخلی جهت فیکس نمودن شیشه.</div>
+        <div>4. پیچ ها و رول بولت ها جهت اتصال به سازه اصلی.</div>
+        <div>5. پروفیل های درپوش به همراه نوار درزگیر.</div>
+        <div>6. درپوش های آلومینیومی جهت ابتدا و انتهای کار.</div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+<div class="container my-4 ">
+  <!-- تیتر -->
+  <h5 class="text-end mb-3 " style="font-family: vazirbold;">اجزای قطعه اصلی</h5>
+
+  <!-- عکس بزرگ -->
+  <div>
+    <img src="./public/img/qate.2.png" alt="عکس بزرگ" class="img-fluid w-100">
+  </div>
+
+  <!-- فاصله 50 پیکسل -->
+  <div style="height: 50px;"></div>
+
+  <!-- سه بخش عمودی هر کدوم تمام عرض -->
+  <div class="d-flex flex-row">
+    <div class="text-end " >
+      <p class="display-4"  style="font-weight: bold; font-size: 18px; font-family: vazirbold;">درپوش انتهای پروفیل</p>
+      <img src="./public/img/darpoosh-1.png" alt="عکس 1" class="img-fluid w-100">
+    </div>
+    <div class="text-end " >
+      <p class="display-4"  style="font-weight: bold; font-size: 18px; font-family: vazirbold">کاور پروفیل آلومینیومی</p>
+      <img src="./public/img/kaver-1 (1).png" alt="عکس 2" class="img-fluid w-100">
+    </div>
+    <div class="text-end ">
+      <p class="display-4" style="font-weight: bold; font-size: 18px; font-family: vazirbold">پروفیل آلومینیوم U
+</p>
+      <img src="./public/img/uprofil-1.png" alt="عکس 3" class="img-fluid w-100">
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+<div class="container-fluid bg-primary bg-opacity-10 py-4">
+  <div class="container text-end">
+    <!-- تیتر -->
+    <h6 class="mb-4" style="font-family: vazirbold;">مشخصات فنی اجزای سیستم جان پناه شیشه ای</h6>
+
+    <!-- 4 عکس کنار هم -->
+    <div class="row g-4">
+      <div class="col-12 col-md-3">
+        <img src="./public/img/ax1.png" alt="عکس 1" class="img-fluid w-100 rounded">
+      </div>
+      <div class="col-12 col-md-3">
+        <img src="./public/img/ax2.png" alt="عکس 2" class="img-fluid w-100 rounded">
+      </div>
+      <div class="col-12 col-md-3">
+        <img src="./public/img/ax3.png" alt="عکس 3" class="img-fluid w-100 rounded">
+      </div>
+      <div class="col-12 col-md-3">
+        <img src="./public/img/ax4.png" alt="عکس 4" class="img-fluid w-100 rounded">
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<div class="container mt-5">
+  <!-- تیتر h5 -->
+  <h5 class="text-end" style="font-family: vazirbold;">مراحل نصب و اجرای نرده و حفاظ شیشه ای توکار
+ </h5>
+  
+  <!-- لیست شماره‌دار ساده راست‌چین -->
+  <ol class="text-end" style="max-width: 100%; margin-left: auto; padding-inline-start: 20px; font-family: vazirgl;">
+    <li> ایجاد فضای مناسب در کف.</li>
+    <li>نصب پروفیل U شکل داخل تراز کف به گونه ای که لبه بالایی پروفیل با تراز کف تمام شده در یک سطح قرار بگیرد.</li>
+    <li>نصب قطعات اصلی نگهدارنده شیشه طبق مشخصات فنی و کاربری با فواصل مناسب.</li>
+    <li>نصب قطعات فیکس شیشه شامل قطعه نشیمن که قبل از نصب شیشه قرار می گیرد.</li>
+    <li>نصب شیشه ها.</li>
+    <li> کوبیدن قطعات گوه شکل جهت فیکس نمودن شیشه ها.</li>
+    <li> تراز نمودن شیشه ها.</li>
+    <li>نصب کاور های دوطرفه و نوار آب بندی.</li>
+    <li>نصب هندریل روی شیشه ها.
+ </li>
+  </ol>
+
+  <!-- متن 20px پایین تر -->
+  <p class="mt-3" style="margin-bottom: 50px; font-family: vazirgl;">
+   در این سیستم پس از نصب و اتمام قرار گیری پروفیل های درپوش آنچه که در نهایت دیده می شود یک پروفیل بسیار ظریف با ضخامت 2 میلی متر می باشد که بر روی کف قرار گرفته و وظیفه کاور نمودن اتصال بین کف و پروفیل نگهدارنده شیشه می باشد، و نهایتا شیشه های نرده می باشد و تمام اتصالات و پروفیل های بسیار حجیم و قطور که نقش سازه ای دارند و کار انتقال نیرو از شیشه به زیر سازی را انجام می دهند داخل کف قرار گرفته و کاملا مخفی می باشند.
+  </p>
+
+   <!-- متن 20px پایین تر -->
+ 
+
+  <!-- گالری عکس ها -->
+  <div class="row g-3">
+    <div class="col-6 col-lg-3">
+      <img src="./public/img/111.png" alt="عکس 1" class="img-fluid w-100">
+    </div>
+    <div class="col-6 col-lg-3">
+      <img src="./public/img/22222.png" alt="عکس 2" class="img-fluid w-100">
+    </div>
+    <div class="col-6 col-lg-3">
+      <img src="./public/img/33333.png" alt="عکس 3" class="img-fluid w-100">
+    </div>
+    <div class="col-6 col-lg-3">
+      <img src="./public/img/4444.png" alt="عکس 4" class="img-fluid w-100">
+    </div>
+    <div class="col-6 col-lg-3">
+      <img src="./public/img/5555.png" alt="عکس 5" class="img-fluid w-100">
+    </div>
+     <div class="col-6 col-lg-3">
+      <img src="./public/img/6666.png" alt="عکس 7" class="img-fluid w-100">
+    </div>
+    
+    <div class="col-6 col-lg-3">
+      <img src="./public/img/7777.png" alt="عکس 7" class="img-fluid w-100">
+    </div>
+ <div class="col-6 col-lg-3">
+      <img src="./public/img/100000.png" alt="عکس 9" class="img-fluid w-100">
+    </div>
+
+    <div class="col-6 col-lg-3">
+      <img src="./public/img/99999999999.png" alt="عکس 7" class="img-fluid w-100">
+    </div>
+   
+   
+      <div class="col-6 col-lg-3">
+      <img src="./public/img/13.13.13.png" alt="عکس 10" class="img-fluid w-100">
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+
+
+<div class="container-fluid mt-5  p-5 text-end bg-primary bg-opacity-10">
+  <!-- h5 اول -->
+  <h5 style="font-family: vazirbold;">هندریل چیست</h5>
+  <p style="font-family:  vazirgl; font-size: 15px;">هندریل یا دست انداز ریلی است که بر روی پایه، دیوار و یا نرده های شیشه ای نصب و ثابت می‌شود. از هندریل به عنوان تکیه گاه یا راهنما استفاده می شود تا در هنگام پیاده روی و بالا یا پایین رفتن از پله باعث حفظ تعادل شود.
+
+  </p>
+  <p style="font-family:  vazirgl; font-size: 15px;">هندریل های استفاده شده در نرده های شیشه ای از جنس آلومینیوم می باشد و مانند تصاویر زیر دارای انواع مختلفی می باشد که با توجه به نوع معماری قابل تغییر است.
+</p>
+
+
+  <!-- فاصله 30px -->
+  <h5 class="mt-4" style="font-family: vazirbold;">مزایای هندریل آلومینیومی</h5>
+
+  <!-- لیست ساده -->
+  <ul class="mb-4 ps-3" style="font-family:  vazirgl; font-size: 15px;">
+    <li>سبک بودن.</li>
+    <li>ضد زنگ بودن.</li>
+    <li>تنوع شکل و رنگ.</li>
+    <li>ماندگاری بالا مخصوصا در مناطق مرطوب (پنج برابر آهن و استیل).</li>
+    <li>قابل تعویض و بازیافت.</li>
+  </ul>
+
+  <!-- سه عکس وسط چین -->
+  <div class="row mb-3">
+    <div class="col-12 col-md-4 mb-3 mb-md-0">
+      <img src="./public/img/بیرنگ3.png" alt="عکس 1" class="img-fluid rounded mx-auto d-block" />
+    </div>
+    <div class="col-12 col-md-4 mb-3 mb-md-0">
+      <img src="./public/img/بیرنگ2.png" alt="عکس 2" class="img-fluid rounded mx-auto d-block" />
+    </div>
+    <div class="col-12 col-md-4">
+      <img src="./public/img/بیرنگ1.png" alt="عکس 3" class="img-fluid rounded mx-auto d-block" />
+    </div>
+  </div>
+
+  <!-- توضیحات -->
+  <p style="font-family:  vazirgl; font-size: 15px;">شرکت مانا نما با تجربه ای در حدود 10 سال در زمینه اجرای سیستم های مدرن نرده های شیشه ای روش های مختلفی جهت نصب و اجرای این سیستم ها را به اجرا در آورده و در پروژه های متعدد خود در خدمت معماران و کارفرمایان خود تجربه و خدمتی ماندگار بر جا گذاشته است و از سرمایه های ماندگار این مجموعه تداوم همکاری با کارفرمایان گرامی می باشد که بی شک از مهمترین سرمایه های هر مجموعه ای می باشد .
+
+  </p>
+
+  <p style="font-family: vazirgl; font-size: 15px;">قیمت کل هر یک از جانپناه های شیشه را در صفحه قیمت نرده شیشه ای مشاهده نمایید.
+
+  </p>
+  <p style="font-family:  vazirgl; font-size: 15px;">به منظور دریافت مشاوره و دیتیل های اجرایی می توانید با ما تماس حاصل فرمایید.
+
+</p>
+
+</div>
+
+
+
+<div class="container">
+    <div class="text-end mb-0 title-with-line">
+      <h5 class="m-4 mt-4" style="font-family: vazirbold;">پروژه های نرده شیشه ای تو کار</h5>
+      <div class="line-light"></div>
+    </div>
+
+
+
+<div class="container py-4">
+  <div class="row no-gutters">
+
+    <div class="col-4">
+      <div class="image-container" data-bs-toggle="modal" data-bs-target="#modal1">
+        <img src="./public/img/it1.png" alt="عکس 1" />
+        <button type="button" class="btn btn-primary image-btn"  data-bs-toggle="modal" data-bs-target="#modal1" onclick="event.stopPropagation()" style="font-family: vazirmedium;">
+ویلای مسکونی ایران زمین
+
+        </button>
+      </div>
+    </div>
+
+    <div class="col-4" >
+      <div class="image-container" data-bs-toggle="modal" data-bs-target="#modal2">
+        <img src="./public/img/it2.png" alt="عکس 2" />
+        <button type="button" class="btn btn-primary image-btn" data-bs-toggle="modal" data-bs-target="#modal2" onclick="event.stopPropagation()" style="font-family: vazirmedium;">
+         پروژه ویلای صفادشت برنده جایزه معمار سال 1395
+
+
+        </button>
+      </div>
+    </div>
+
+    <div class="col-4">
+      <div class="image-container" data-bs-toggle="modal" data-bs-target="#modal3">
+        <img src="./public/img/it3.png" alt="عکس 3" />
+        <button type="button" class="btn btn-primary image-btn" data-bs-toggle="modal" data-bs-target="#modal3" onclick="event.stopPropagation()">
+          مجتمع مسکونی گلستان
+
+
+        </button>
+      </div>
+    </div>
+
+    <!-- ردیف دوم -->
+    <div class="col-4 mt-2">
+      <div class="image-container" data-bs-toggle="modal" data-bs-target="#modal4">
+        <img src="./public/img/it4.png" alt="عکس 4" />
+        <button type="button" class="btn btn-primary image-btn" data-bs-toggle="modal" data-bs-target="#modal4" onclick="event.stopPropagation()">
+          پروژه ساختمان ویلایی خانه کبوتر
+
+
+        </button>
+      </div>
+    </div>
+
+    <div class="col-4 mt-2">
+      <div class="image-container" data-bs-toggle="modal" data-bs-target="#modal5">
+        <img src="./public/img/it5.png" alt="عکس 5" />
+        <button type="button" class="btn btn-primary image-btn" data-bs-toggle="modal" data-bs-target="#modal5" onclick="event.stopPropagation()">
+          پروژه ویلای شخصی کاری از کامران حیرتی
+
+
+        </button>
+      </div>
+    </div>
+
+    <div class="col-4 mt-2">
+      <div class="image-container" data-bs-toggle="modal" data-bs-target="#modal6">
+        <img src="./public/img/it6.png" alt="عکس 6" />
+        <button type="button" class="btn btn-primary image-btn" data-bs-toggle="modal" data-bs-target="#modal6" onclick="event.stopPropagation()">
+          پروژه مسکونی ساختمان کامران
+
+
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- مودال‌ها -->
+
+<div class="modal fade" id="modal1" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4">
+      <div class="modal-header border-0">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="بستن"></button>
+      </div>
+      <div class="modal-body p-0">
+        <img src="./public/img/it1.png" alt="عکس بزرگ 1" class="img-fluid rounded-4 w-100" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modal2" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4">
+      <div class="modal-header border-0">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="بستن"></button>
+      </div>
+      <div class="modal-body p-0">
+        <img src="./public/img/it2.png" alt="عکس بزرگ 2" class="img-fluid rounded-4 w-100" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modal3" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4">
+      <div class="modal-header border-0">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="بستن"></button>
+      </div>
+      <div class="modal-body p-0">
+        <img src="./public/img/it3.png" alt="عکس بزرگ 3" class="img-fluid rounded-4 w-100" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modal4" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4">
+      <div class="modal-header border-0">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="بستن"></button>
+      </div>
+      <div class="modal-body p-0">
+        <img src="./public/img/it4.png" alt="عکس بزرگ 4" class="img-fluid rounded-4 w-100" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modal5" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4">
+      <div class="modal-header border-0">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="بستن"></button>
+      </div>
+      <div class="modal-body p-0">
+        <img src="./public/img/it5.png" alt="عکس بزرگ 5" class="img-fluid rounded-4 w-100" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modal6" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4">
+      <div class="modal-header border-0">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="بستن"></button>
+      </div>
+      <div class="modal-body p-0">
+        <img src="./public/img/it6.png" alt="عکس بزرگ 6" class="img-fluid rounded-4 w-100" />
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

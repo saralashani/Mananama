@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.min.css">
+
+<style>
+ .menu-placeholder {
+      height: 150px; /* فقط ارتفاع ثابت */
+    }
+
+
+
+
+  
+    /* عکس تمام صفحه */
+    .full-image {
+  width: 100%;
+  height: 90vh;
+    background-image: url(./public/img/espi1.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover; 
+    
+      position: relative;
+    }
+
+   
+   .overlay-text {
+    position: absolute;
+    bottom: 70px; /* پایین */
+    left: 50px;   /* سمت چپ */
+    color: white;
+    font-weight: normal;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeMoveUp 1.5s ease forwards;
+    animation-delay: 1s; /* تاخیر ۱ ثانیه */
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  @keyframes fadeMoveUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .scale-on-hover {
+    transition: transform 0.5s ease;
+  }
+  .scale-on-hover:hover {
+    transform: scale(1.1);
+  }
+
+
+
+  @media (max-width: 576px) {
+  p.display-4 {
+    font-size: 1.75rem;
+  }
+}
+
+
+ .row.no-gutters {
+    margin-right: 0;
+    margin-left: 0;
+  }
+  .row.no-gutters > [class*='col-'] {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .image-container {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    height: 220px;
+  }
+
+
+
+  /* اسکیل عکس روی هاور */
+   .scale-img {
+      transition: transform 1s ease;
+      
+    }
+    .scale-img:hover {
+      transform: scale(1.1); /* بزرگ شدن هنگام هاور */
+    }
+
+  /* دکمه داخل عکس، پایین، مخفی تا هاور */
+  .image-btn {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* نمایش دکمه روی هاور */
+  .image-container:hover .image-btn {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+
+ body, html {
+      height: 100%;
+      margin: 0;
+    }
+    .video-container {
+      padding-top: 40px; /* فاصله 40 پیکسل از بالا */
+      height: calc(100vh - 40px); /* کل ارتفاع صفحه منهای 40 پیکسل */
+    }
+    .ratio {
+      height: 100%;
+    }
+
+
+
+  
+
+      @font-face {
+        font-family: vazirmatn;
+        src: url(./public/font/Vazirmatn-Black.ttf);
+        src: url(./public/font/Vazirmatn-Bold.ttf);
+        src: url(./public/font/Vazirmatn-ExtraBold.ttf);
+        src: url(./public/font/Vazirmatn-ExtraLight.ttf);
+        src: url(./public/font/Vazirmatn-Light.ttf);
+        src: url(./public/font/Vazirmatn-Medium.ttf);
+        src: url(./public/font/Vazirmatn-Regular.ttf);
+        src: url(./public/font/Vazirmatn-SemiBold.ttf);
+        src: url(./public/font/Vazirmatn-Thin.ttf);
+        
+      }
+
+      @font-face {
+        font-family: vazirmn;
+        src: url(./public/font/Vazirmatn-SemiBold.ttf);
+      }
+   
+@font-face {
+  font-family: vazirgl;
+  src: url(./public/font/Vazirmatn-Regular.ttf);
+}
+
+      @font-face {
+        font-family: vazirexlght;
+        src: url(./public/font/Vazirmatn-ExtraLight.ttf);      }
+@font-face {
+  font-family: vazirbold;
+  src: url(./public/font/Vazirmatn-Bold.ttf);
+}
+     
+
+@font-face {
+  font-family: vazirblack;
+  src: url(./public/font/Vazirmatn-Black.ttf);
+}
+
+
+
+
+@font-face {
+  font-family: vazirmedium;
+  src: url(./public/font/Vazirmatn-Medium.ttf);
+}
+
+
+@font-face {
+  font-family: vazirlight;
+  src: url(./public/font/Vazirmatn-ExtraLight.ttf);
+}
+
+
+
+
+
+ .title-with-line {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem; /* فاصله بین خط و متن */
+    }
+    .line-light {
+      flex-grow: 1; /* خط تا آخر فضا کشیده میشه */
+      height: 2px; /* ضخامت خط */
+      background-color: #ddd; /* رنگ خیلی لایت خاکستری */
+      border-radius: 1px;
+    }
+
+
+
+
+
+
+ 
+  .gallery-row {
+      width: 100%;
+      height: 350px;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+    .img-wrapper {
+      position: relative;
+      flex: 1 1 50%;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+      display: block;
+    }
+    .img-wrapper:hover img {
+      transform: scale(1.1);
+    }
+    .btn-hover {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      padding: 0.5rem 0;
+      background: rgba(0, 123, 255, 0.8);
+      color: white;
+      border: none;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      border-radius: 0;
+      text-align: center;
+    }
+    .img-wrapper:hover .btn-hover {
+      opacity: 1;
+    }
+
+  
+</style>
+</head>
+
+<body dir="rtl">
+
+
+
+
+<div class="menu-placeholder"></div>
+
+  <!-- عکس تمام صفحه با متن h1 سمت چپ -->
+  <div class="full-image">
+   
+    <h1 class="overlay-text"> نرده شیشه ای اسپیگات
+</h1>
+  </div>
+
+
+<div class="container mt-4" style="font-family: matnvazir; ">
+  <div class="d-flex flex-wrap    gap-2" dir="rtl">
+    <!-- لینک‌های مسیر -->
+    <div class="breadcrumb-links d-flex " >
+      <a href="#" class="text-decoration-none text-primary" style="font-family: vazirgl ;font-weight: bold; ">خانه</a>
+      <span class="mx-1">/</span>
+      <a href="#" class="text-decoration-none text-primary" style="font-family: vazirgl; font-weight: bold;">محصولات</a>
+      <span class="mx-1">/</span>
+      <a href="#" class="text-decoration-none text-primary" style="font-family: vazirgl; font-weight: bold;">نرده شیشه‌ای 
+      </a>
+      <span>/</span>
+    </div>
+
+    <!-- متن ادامه‌ی مسیر -->
+    <div class="text-muted small" style="font-family: vazirbold;">
+نرده شیشه ای  اسپیگات یا اسپیگوت </div>
+  </div>
+</div>
+
+
+
+
+<div class="container mt-5 pt-5">
+  <div class="row align-items-center justify-content-between flex-column  flex-md-row">
+    
+    <!-- سمت راست: عنوان -->
+    <div class="col-md-6 flex-column text-end mb-3 mb-md-0" style="font-family: vazirbold;">
+      <h1 class="h3" >نرده شیشه ای  اسپیگات یا اسپیگوت  </h1>
+    </div>
+    
+    <!-- سمت چپ: دکمه وسط‌چین در موبایل -->
+    <div class="col-md-6 flex-column text-start text-md-start text-center">
+      <a href="#" class="btn btn-primary px-4 py-2">
+        مشاوره رایگان و ثبت سفارش
+      </a>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+<div class="container-fluid bg-primary bg-opacity-10 py-5" style="margin-top: 50px;">
+  <div class="container text-right">
+    <h3 class="mb-3" style="font-family: vazirbold;">معرفی سیستم نرده شیشه ای اسپیگوت</h3>
+<p class="mb-4" style="font-family: vazirgl; font-size: 15px;">  
+نرده شیشه ای اسپیگات یکی از سیستم های پر طرفدار و بسیار کاربردی در سری خانواده نرده شیشه ای میباشد. هندریل شیشه ای اسپیگات از یک سری پایه های نگهدارنده که معمولا ابعادی بین 15 تا 25 سانتی متر دارند و از متریال های فولادی ، آلومینیوم و استیل ساخته شده و نصب می شوند. این پایه ها فرم های مختلفی مانند مقطع مربع و یا دایره و حتی اشکال هندسی سفارشی دیگر نیز ساخته می شوند.
+
+</p>
+    
+ <h6 style="font-family: vazirbold;"> مزایای استفاده از نرده شیشه ای اسپیگات</h6>
+ <p style="font-family: vazirgl; margin-top: 10px;">ازجمله مزایای این نرده شیشه ای سرعت نصب بالا می باشد. زیرا نصب به صورت روکار بوده و نیازی به تخریب کف نمی باشد.و هنگام نصب قطعات توسط انکر بولت های مناسب فضای نصب مانند انکر بولت های شیمیایی و یا مکانیکی به کف متصل شده و نیروی وارده بر شیشه را به کف انتقال می دهند .</p>
+   <p style="font-family: vazirgl;">از دیگر مزایای این سیستم این است که امکان عبور آب به راحتی از زیر شیشه ها و مابین پایه ها وجود دارد. و نظافت و نگهداری این نوع نرده شیشه ای بسیار آسان میباشد. این مزیت باعث شده است که این نوع نرده شیشه ای بیشتر در محوطه کنار استخر ها و محل هایی که نیاز به عبور آب دارند بیشتر مورد انتخاب قرار گیرند.</p>
+
+<p style="font-family: vazirgl; margin-top: 10px;">بازه گسترده فرم های قطعات نگهدارنده اسپیگات این امکان را برای معماران فرآهم میکند که با توجه به نوع فضا و فرم درخواستی از قطعه مورد نظر با پوشش ها در طیف های رنگی مختلف استفاده نمایند.</p>
+
+
+<p style="font-family: vazirgl; margin-top: 10px;">بدلیل مسائل اقتصادی اجرای یک نرده شیشه ای که دارای قیمتی مناسب و در عین حال زیبایی و ظرافت باشد نیاز اصلی هر پروژه میباشد، نرده شیشه ای اسپیگات این امکان را دارد که با تولید و استفاده از پایه هایی با متریال های فولادی و آلومینیوم که قیمتی مناسب تر نسبت به استیل دارند، نسبت به کاهش هزینه ها اقدام نموده و در عین حال با پوشش های رنگ های الکترو استاتیک استحکام و زیبایی مورد نظر را فرآهم آورد.</p>
+<p style="font-family: vazirgl; margin-top: 15px;">همچنین به دلیل نوع قرار گیری پایه ها کاملا مناسب استفاده در سطوح شیب دار و پله می باشد.</p>
+
+
+
+
+
+    <div class="container">
+    <div class="row g-3">
+      <div class="col-12 col-md-4">
+        <img src="./public/img/espigot/slid1.png" alt="عکس 1" class="img-fluid w-100" />
+      </div>
+      <div class="col-12 col-md-4">
+        <img src="./public/img/espigot/slid2.png" alt="عکس 2" class="img-fluid w-100" />
+      </div>
+      <div class="col-12 col-md-4">
+        <img src="./public/img/espigot/slid3.png" alt="عکس 3" class="img-fluid w-100 scale-img" />
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+
+<div class="container my-4" >
+  <h3 style="font-family: vazirbold;">قیمت نرده شیشه ای اسپیگات</h3>
+ <p style="font-family:  vazirgl; font-size: 15px;" >قیمت این نوع نرده مانند تمامی نرده ها به عوامل مختلفی مانند نوع پروفیل نگهدارنده، نوع شیشه، هزینه نصب، هزینه حمل و نقل و… بستگی دارد. شما می‌توانید در مقاله قیمت نرده شیشه ای تمام عوامل موثر در تعیین قیمت نهایی را بررسی نمایید و در آخر قیمت نهایی هر یک از نرده های شیشه ای را مشاهده کنید.
+
+ </p>
+ <p style="font-family:  vazirgl; font-size: 15px;">در ادامه به بررسی حدودی قیمت نرده شیشه ای فیکس پوینت میپردازیم. قیمت های اعلام شده در تابستان 1404 و جهت نصب نرده ها در تهران میباشد. جهت دریافت قیمت دقیق این نوع نرده با توجه به پروژه خود با کارشناسان مانا نما در تماس باشید.
+
+ </p>
+
+  <table class="table w-100 table-bordered" style="font-family:  vazirgl; font-size: 15px;" >
+    <thead class="bg-primary text-white">
+      <tr>
+        <th style="background-color:rgb(9, 112, 140); color: whitesmoke; font-size: 14px; font-family: vazirmatn;">نوع پروفیل</th>
+        <th style="background-color:rgb(9, 112, 140); color: whitesmoke; font-size: 14px; font-family: vazirmatn;">نوع شیشه</th>
+        <th style="background-color:rgb(9, 112, 140); color: whitesmoke; font-size: 14px;">واحد</th>
+        <th style="background-color:rgb(9, 112, 140); color: whitesmoke; font-size: 14px;"> قیمت (تومان)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="color: #838181; font-weight: bold; font-size: 12px;">1 عدد پایه اسپیگات</td>
+        <td style="color:#838181 ;font-weight: bold; font-size: 12px;">سکوریت 10 میلی متر/ 12 میلیمتر	</td>
+        <td style="color:#838181 ;font-weight: bold; font-size: 12px;"> متر مربع</td>
+        <td style="color:#838181 ;font-weight: bold; font-size: 12px;">3.600.000 / 3.300.000</td>
+      </tr>
+      <tr>
+        <td style="font-weight: bold; font-size: 12px; color: #444040">4 عدد قطعه فیکس پوینت	</td>
+        <td style="font-weight: bold; font-size: 12px; color: #444040" >سکوریت لمینت 2 لایه 6 میلی متر/ 2 لایه 8 میلی متر	</td>
+        <td style="font-weight: bold; font-size: 12px; color: #444040">متر مربع</td>
+        <td style="font-weight: bold; font-size: 12px; color: #444040;">4.400.000 / 4.600.000
+</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+
+
+<div class="container-fluid  py-1">
+  <div class="container-fluid text-end  mb-4 p-5">
+    <h3 class="mb-4" style="font-family: vazirbold; ">  فضاهای قابل استفاده از حفاظ شیشه ای اسپیگوت
+
+    </h3>
+  <p style="font-family:  vazirgl; font-size: 15px;"> از حفاظ شیشه ای اسپیگوت می توان در ساختمان های اداری، مسکونی و همچنین در ویلا ها استفاده نمود. مکان های مورد استفاده عبارت اند از: 
+  </p>
+<ul style="list-style-type: disc; padding-left:0px;" style="font-family:  vazirmedium; font-size: 17px;">
+  <li>تراس.</li>
+  <li>راه پله.</li>
+  <li>اطراف استخر.</li>
+  <li>روف گاردن. </li>
+  <li> بالکن.
+</li>
+</ul>
+
+ <h3 style="font-family: vazirbold; margin-top: 30px;"> اجزای سیستم حفاظ شیشه ای اسپیگات
+</h3>
+<p style="font-family: vazirgl;">1.قطعه اصلی نگهدارنده شیشه یا پایه اسپیگات. پایه ها دارای یک محفظه U شکل در بالای خود هستند که محل قرار گیری شیشه می باشد.
+</p>
+<p style="font-family: vazirgl;">2.گوه و اتصالات داخلی شامل پیچ های تنظیم فشار، قطعات نشیمن و لاستیک های ضربه گیر.
+</p>
+<p style="font-family: vazirgl;">3.پیچ و انکر های اتصال به کف.
+</p>
+
+<div class="container m-3 p-3">
+  <div class="row">
+    <div class="col-12 col-md-4">
+      <img src="./public/img/espigot/قطعه1i.png" class="img-fluid" alt="عکس 1" />
+    </div>
+    <div class="col-12 col-md-4">
+      <img src="./public/img/espigot/ghab-tooshi.png" class="img-fluid" alt="عکس 2" />
+    </div>
+   
+  </div>
+</div>
+
+
+ <div class="container-fluid bg-primary bg-opacity-10 py-4">
+  <div class="container-fluid text-end">
+    <!-- تیتر -->
+    <h3 class="mb-4" style="font-family: vazirbold;"> مشخصات فنی پایه های نگهدارنده شیشه 
+</h3>
+
+    <!-- 4 عکس کنار هم -->
+    <div class="row g-4">
+      <div class="col-12 col-md-3">
+        <img src="./public/img/espigot/1.png" alt="عکس 1" class="img-fluid w-100 rounded">
+      </div>
+      <div class="col-12 col-md-3">
+        <img src="./public/img/espigot/2.png" alt="عکس 2" class="img-fluid w-100 rounded">
+      </div>
+      <div class="col-12 col-md-3">
+        <img src="./public/img/espigot/3.png" alt="عکس 3" class="img-fluid w-100 rounded">
+      </div>
+      <div class="col-12 col-md-3">
+        <img src="./public/img/espigot/4.png" alt="عکس 4" class="img-fluid w-100 rounded">
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+    <!-- 4 عکس کنار هم -->
+    <div class="row g-3 justify-content-center">
+
+
+<div class="container " style="margin-top: 70px;">
+
+    <h4 style="font-family: vazirbold;">  مراحل نصب واجرای نرده شیشه ای اسپیگوت
+</h4>
+    <p style="font-family:  vazirgl; font-size: 15px;">
+در نصب نرده شیشه ای اسپیگات، ابتدا پایه های توسط انکر های مناسب به کف متصل می‌شوند. به منظور نصب دقیق و خطی پایه ها نیاز به لیزر و نشانه گذاری می باشد که دقت اجرایی خوبی داشته باشیم.
+
+</p>
+<p style="font-family:  vazirgl; font-size: 15px;">
+پس از نصب قطعات و فیکس نمودن آنها به کف، درپوش های قطعه در محل خود قرار می‌گیرد .
+
+
+</p>
+
+<p style="font-family:  vazirgl; font-size: 15px;">  سپس قطعات داخلی شامل لاستیک های ضربه گیر و گوه ها در محل خود قرار می‌گیرند. در این مرحله از نصب نرده شیشه ای، شیشه های در محل خود جایگذاری می شوند. و سپس توسط پیچ های تنظیم فشار شیشه های فیکس و رگلاژ می‌گردند.
+
+</p>
+<p style="font-family:  vazirgl; font-size: 15px;">
+    در مرحله آخر با توجه به انتخاب کارفرما هندریل روی شیشه های برش خورده و در محل خود نصب می‌گردد.
+
+
+</p>
+</div>
+
+
+
+  <!-- گالری عکس ها -->
+ <div class="container mt-5">
+  <div class="row">
+    <div class="col-6 col-md-4 mb-3">
+      <img src="./public/img/espigot/it1.png" class="img-fluid" alt="عکس 1" />
+    </div>
+    <div class="col-6 col-md-4 mb-3">
+      <img src="./public/img/espigot/it2.png" class="img-fluid" alt="عکس 2" />
+    </div>
+    <div class="col-6 col-md-4 mb-3">
+      <img src="./public/img/espigot/it3.png" class="img-fluid" alt="عکس 3" />
+    </div>
+    <div class="col-6 col-md-4 mb-3">
+      <img src="./public/img/espigot/it4.png" class="img-fluid" alt="عکس 4" />
+    </div>
+    <div class="col-6 col-md-4 mb-3">
+      <img src="./public/img/espigot/it5.png" class="img-fluid" alt="عکس 5" />
+    </div>
+    <div class="col-6 col-md-4 mb-3">
+      <img src="./public/img/espigot/it6.png" class="img-fluid" alt="عکس 6" />
+    </div>
+  </div>
+</div>
+
+
+</div>
+
+
+
+<div class="container-fluid  mt-5  p-5 text-end bg-primary bg-opacity-10">
+  <!-- h5 اول -->
+  <h5 style="font-family: vazirbold;"> مشخصات هندریل یا دست انداز
+</h5>
+  <p style="font-family:  vazirgl; font-size: 15px;">
+    گروه فنی و مهندسی مانا نما پروفیل های مختلفی به منظور هندریل روی شیشه ها به صورت اختصاصی طراحی و تولید نموده است که می‌توانید نمونه های آن را در تصاویر زیر مشاهده نمایید. مدل های متنوعی از هندریل های روی شیشه وجود دارند که از ظریف ترین و باریک ترین نوع این موارد می توان به یک ناودانی ظریف به عرض شیشه و ضخامت 3 میلی متر اشاره نمود تا مقاطع گرد و مربع که ابعادی بزرگتر و سنگین تر را دارند.
+    
+  </p>
+  <p style="font-family:  vazirgl; font-size: 15px;">
+    انواع مختلفی از براکت های اتصال لوله های استیل به شیشه نیز در این مجموعه وجود دارند که می توانید با انتخاب آنها تلفیق زیبایی از شیشه و لوله استیل به عنوان دست انداز ایجاد نمایید.
+
+</p>
+ 
+
+
+  <!-- سه عکس وسط چین -->
+  <div class="row mb-3">
+    <div class="col-12 col-md-4 mb-3 mb-md-0">
+      <img src="./public/img/espigot/ax1.png" alt="عکس 1" class="img-fluid rounded mx-auto d-block" />
+    </div>
+    <div class="col-12 col-md-4 mb-3 mb-md-0">
+      <img src="./public/img/espigot/ax2.png" alt="عکس 2" class="img-fluid rounded mx-auto d-block" />
+    </div>
+    <div class="col-12 col-md-4">
+      <img src="./public/img/espigot/ax3.png" alt="عکس 3" class="img-fluid rounded mx-auto d-block" />
+    </div>
+  </div>
+
+  <!-- توضیحات -->
+  <p style="font-family:  vazirgl; font-size: 15px;">شرکت مانا نما با تجربه ای در حدود 10 سال در زمینه اجرای سیستم های مدرن نرده های شیشه ای روش های مختلفی جهت نصب و اجرای این سیستم ها را به اجرا در آورده و در پروژه های متعدد خود در خدمت معماران و کارفرمایان خود تجربه و خدمتی ماندگار بر جا گذاشته است و از سرمایه های ماندگار این مجموعه تداوم همکاری با کارفرمایان گرامی می‌باشد که بی شک از مهمترین سرمایه های هر مجموعه ای می‌باشد.
+  </p>
+
+  <p style="font-family: vazirgl; font-size: 15px;">به منظور دریافت مشاوره رایگان و دیتیل های اجرایی با ما تماس حاصل فرمایید .
+
+
+
+  </p>
+  <p style="font-family:  vazirgl; font-size: 15px;"> برای بازدید از پروژه های در حال اجرا از صفحه اینستاگرام مانا نما بازدید فرمایید.
+
+
+</p>
+
+</div>
+
+
+
+ <div class="container" style="margin-top: 60px;">
+    <div class="text-end mb-3 title-with-line">
+      <h5 class="m-4 mt-5" style="font-family: vazirbold;">پروژه های نرده شیشه ای اسپیگات</h5>
+      <div class="line-light mt-4"></div>
+    </div>
+ </div>
+
+
+  <div class="gallery-row" style="margin-bottom: 20px;">
+
+    <div class="img-wrapper">
+      <img src="./public/img/espigot/p1.png" alt="عکس اول" />
+      <button class="btn-hover" data-bs-toggle="modal" data-bs-target="#modal1"> مجتمع مسکونی گلستان.</button>
+    </div>
+
+    <div class="img-wrapper">
+      <img src="./public/img/espigot/p2.png" alt="عکس دوم" />
+      <button class="btn-hover" data-bs-toggle="modal" data-bs-target="#modal2">ویلای مدرن شهرک دریاچه .لواسان
+</button>
+    </div>
+
+  </div>
+
+  <!-- مودال اول -->
+  <div class="modal fade" id="modal1" tabindex="-1" aria-labelledby="modal1Label" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-transparent border-0 shadow-none">
+        <div class="modal-body p-0">
+          <img src="./public/img/espigot/p1.png" alt="عکس اول بزرگ" class="img-fluid rounded" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال دوم -->
+  <div class="modal fade" id="modal2" tabindex="-1" aria-labelledby="modal2Label" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-transparent border-0 shadow-none">
+        <div class="modal-body p-0">
+          <img src="./public/img/espigot/p2.png" alt="عکس دوم بزرگ" class="img-fluid rounded" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+   
+
+   
+  
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

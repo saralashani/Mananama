@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.min.css">
+
+
+<style>
+
+
+     .menu-placeholder {
+      height: 150px; /* فقط ارتفاع ثابت */
+    }
+
+
+
+
+  
+    /* عکس تمام صفحه */
+    .full-image {
+  width: 100%;
+  height: 90vh;
+    background-image: url(./public/img/image.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover; 
+    
+      position: relative;
+    }
+
+   
+   .overlay-text {
+    position: absolute;
+    bottom: 70px; /* پایین */
+    left: 50px;   /* سمت چپ */
+    color: white;
+    font-weight: normal;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeMoveUp 1.5s ease forwards;
+    animation-delay: 1s; /* تاخیر ۱ ثانیه */
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  @keyframes fadeMoveUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .scale-on-hover {
+    transition: transform 0.5s ease;
+  }
+  .scale-on-hover:hover {
+    transform: scale(1.1);
+  }
+
+
+
+  @media (max-width: 576px) {
+  p.display-4 {
+    font-size: 1.75rem;
+  }
+}
+
+
+ .row.no-gutters {
+    margin-right: 0;
+    margin-left: 0;
+  }
+  .row.no-gutters > [class*='col-'] {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .image-container {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    height: 220px;
+  }
+
+
+
+  /* اسکیل عکس روی هاور */
+   .scale-img {
+      transition: transform 1s ease;
+      
+    }
+    .scale-img:hover {
+      transform: scale(1.1); /* بزرگ شدن هنگام هاور */
+    }
+
+  /* دکمه داخل عکس، پایین، مخفی تا هاور */
+  .image-btn {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* نمایش دکمه روی هاور */
+  .image-container:hover .image-btn {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+
+ body, html {
+      height: 100%;
+      margin: 0;
+    }
+    .video-container {
+      padding-top: 40px; /* فاصله 40 پیکسل از بالا */
+      height: calc(100vh - 40px); /* کل ارتفاع صفحه منهای 40 پیکسل */
+    }
+    .ratio {
+      height: 100%;
+    }
+
+
+
+  
+
+      @font-face {
+        font-family: vazirmatn;
+        src: url(./public/font/Vazirmatn-Black.ttf);
+        src: url(./public/font/Vazirmatn-Bold.ttf);
+        src: url(./public/font/Vazirmatn-ExtraBold.ttf);
+        src: url(./public/font/Vazirmatn-ExtraLight.ttf);
+        src: url(./public/font/Vazirmatn-Light.ttf);
+        src: url(./public/font/Vazirmatn-Medium.ttf);
+        src: url(./public/font/Vazirmatn-Regular.ttf);
+        src: url(./public/font/Vazirmatn-SemiBold.ttf);
+        src: url(./public/font/Vazirmatn-Thin.ttf);
+        
+      }
+
+      @font-face {
+        font-family: vazirmn;
+        src: url(./public/font/Vazirmatn-SemiBold.ttf);
+      }
+   
+@font-face {
+  font-family: vazirgl;
+  src: url(./public/font/Vazirmatn-Regular.ttf);
+}
+
+      @font-face {
+        font-family: vazirexlght;
+        src: url(./public/font/Vazirmatn-ExtraLight.ttf);      }
+@font-face {
+  font-family: vazirbold;
+  src: url(./public/font/Vazirmatn-Bold.ttf);
+}
+     
+
+@font-face {
+  font-family: vazirblack;
+  src: url(./public/font/Vazirmatn-Black.ttf);
+}
+
+
+
+
+@font-face {
+  font-family: vazirmedium;
+  src: url(./public/font/Vazirmatn-Medium.ttf);
+}
+
+
+@font-face {
+  font-family: vazirlight;
+  src: url(./public/font/Vazirmatn-ExtraLight.ttf);
+}
+
+
+
+
+
+ .title-with-line {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem; /* فاصله بین خط و متن */
+    }
+    .line-light {
+      flex-grow: 1; /* خط تا آخر فضا کشیده میشه */
+      height: 2px; /* ضخامت خط */
+      background-color: #ddd; /* رنگ خیلی لایت خاکستری */
+      border-radius: 1px;
+    }
+
+
+
+
+
+
+ 
+  .gallery-row {
+      width: 100%;
+      height: 350px;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+    .img-wrapper {
+      position: relative;
+      flex: 1 1 50%;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+      display: block;
+    }
+    .img-wrapper:hover img {
+      transform: scale(1.1);
+    }
+    .btn-hover {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      padding: 0.5rem 0;
+      background: rgba(0, 123, 255, 0.8);
+      color: white;
+      border: none;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      border-radius: 0;
+      text-align: center;
+    }
+    .img-wrapper:hover .btn-hover {
+      opacity: 1;
+    }
+
+</style>
+
+
+</head>
+<body dir="rtl">
+    <div class="menu-placeholder"></div>
+
+  <!-- عکس تمام صفحه با متن h1 سمت چپ -->
+  <div class="full-image">
+   
+    <h1 class="overlay-text" style="margin-left: 100px;">نرده شیشه ای هنزا</h1>
+  </div>
+
+
+
+  
+   
+  
+  
+
+
+
+<div class="container mt-5 pt-5">
+  <div class="row align-items-center justify-content-between flex-column  flex-md-row">
+    
+    <!-- سمت راست: عنوان -->
+    <div class="col-md-6 flex-column text-end mb-3 mb-md-0" style="font-family: vazirbold;">
+      <h1 class="h3" >نرده شیشه ای هنزا Henza </h1>
+    </div>
+    
+    <!-- سمت چپ: دکمه وسط‌چین در موبایل -->
+    <div class="col-md-6 flex-column text-start text-md-start text-center">
+      <a href="#" class="btn btn-primary px-4 py-2">
+        مشاوره رایگان و ثبت سفارش
+      </a>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+<div class="container-fluid bg-primary bg-opacity-10 py-5" style="margin-top: 50px;">
+  <div class="container text-right">
+    <h3 class="mb-3" style="font-family: vazirbold;">معرفی سیستم
+        حفاظ شیشه ای هنزا</h3>
+<p class="mb-4" style="font-family: vazirgl; font-size: 15px;">  
+سیستم حفاظ شیشه ای هنزا یک محصول حرفه‌ ای است که دارای ایستایی، ظرافت، دوام و امنیت بسیار بالایی می باشد. این توانایی ها قابلیت استفاده از این نوع نرده مدرن شیشه ای را در ساختمان‌هایی با کاربری های متفاوت فرآهم می‌آورد. پایه‌ های نگهدارنده این سیستم از آلیاژ سخت آلومینیوم ساخته شده‌اند و می‌توانند بر روی کف با متریال های مختلف و انواع زیر سازی ها نصب شوند.
+
+</p>
+    
+ <p style="font-family: vazirgl; margin-top: 10px;">نرده شیشه ای هنزا یکی از محصولات جدید می باشد که دارای فرمی بسیار ساده و در عین حال کارامد می باشد. یک سیستم خطی و مدولار که پیوسته و منظم پایه های متحد الشکل می‌باشد که به صورت المان هایی عمودی نصب می‌گردند و با توجه به نوع و استحکام بسیار بالای پایه های نگهدارند این محصول، تمامی نیروی وارد شده از سوی شیشه به پایه ها انتقال پیدا کرده و توسط اتصالاتی مناسب به کف انتقال پیدا می کند.
+
+ </p>
+   <p style="font-family: vazirgl;">در پایه های نگهدارنده شیشه، شیار هایی به منظور قرار گیری نوار های درزگیر و لرزه گیر تعبیه شده است که این امکان را فرآهم می نماید پس از نصب شیشه این نوار های درزگیر در محل خود قرار گیرند. پایه های نگهدارنده شیشه از جنس آلومینیوم و با آلیاژ 6063 تولید می‌شوند که در حین فرآیند تولید و پس از اتمام مرحله اکستروژن داخل کوره و تحت حرارت بالا قرار می‌گیرند که این عمل به سختی پروفیل تولید شده می افزاید و مقاومت پروفیل ها را تا حد قابل قبولی افزایش می‌دهد.
+
+   </p>
+
+<p style="font-family: vazirgl; margin-top: 10px;">این پایه های این امکان را برای طراحی محیا ساخته که طبق رنگ های مورد نظر در طراحی، پوشش داده شوند و با تم رنگی فضای خود تناسب پیدا کنند.
+
+</p>
+
+
+
+
+
+
+
+    <div class="container">
+    <div class="row g-3">
+      <div class="col-12 col-md-4">
+        <img src="./public/img/henza/im1.png" alt="عکس 1" class="img-fluid w-100" />
+      </div>
+      <div class="col-12 col-md-4">
+        <img src="./public/img/henza/im2.png" alt="عکس 2" class="img-fluid w-100" />
+      </div>
+    
+    </div>
+  </div>
+  </div>
+</div>
+
+
+<div class="container my-4" >
+  <h3 style="font-family: vazirbold;">قیمت نرده شیشه ای هنزا</h3>
+ <p style="font-family:  vazirgl; font-size: 15px;" >قیمت این نوع نرده مانند تمامی نرده ها به عوامل مختلفی مانند نوع پروفیل نگهدارنده، نوع شیشه، هزینه نصب، هزینه حمل و نقل و… بستگی دارد. شما می‌توانید در مقاله قیمت نرده شیشه ای تمام عوامل موثر در تعیین قیمت نهایی را بررسی نمایید و در آخر قیمت نهایی هر یک از نرده های شیشه ای را مشاهده کنید.
+
+ </p>
+ <p style="font-family:  vazirgl; font-size: 15px;">در ادامه به بررسی حدودی قیمت نرده شیشه ای فیکس پوینت میپردازیم. قیمت های اعلام شده در تابستان 1404 و جهت نصب نرده ها در تهران میباشد. جهت دریافت قیمت دقیق این نوع نرده با توجه به پروژه خود با کارشناسان مانا نما در تماس باشید.
+
+ </p>
+
+  <table class="table w-100 table-bordered" style="font-family:  vazirgl; font-size: 15px;" >
+    <thead class="bg-primary text-white">
+      <tr>
+        <th style="background-color:rgb(9, 112, 140); color: whitesmoke; font-size: 14px; font-family: vazirmatn;">نوع پروفیل</th>
+        <th style="background-color:rgb(9, 112, 140); color: whitesmoke; font-size: 14px; font-family: vazirmatn;">نوع شیشه</th>
+        <th style="background-color:rgb(9, 112, 140); color: whitesmoke; font-size: 14px;">واحد</th>
+        <th style="background-color:rgb(9, 112, 140); color: whitesmoke; font-size: 14px;"> قیمت (تومان)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="color: #838181; font-weight: bold; font-size: 12px;">1 عدد پایه هنزا</td>
+        <td style="color:#838181 ;font-weight: bold; font-size: 12px;">سکوریت 10 میلی متر/ 12 میلیمتر	</td>
+        <td style="color:#838181 ;font-weight: bold; font-size: 12px;"> متر مربع</td>
+        <td style="color:#838181 ;font-weight: bold; font-size: 12px;">3.500.000 / 3.800.000</td>
+      </tr>
+      <tr>
+        <td style="font-weight: bold; font-size: 12px; color: #444040">1 عدد پایه هنزا	</td>
+        <td style="font-weight: bold; font-size: 12px; color: #444040" >سکوریت لمینت 2 لایه 6 میلی متر/ 2 لایه 8 میلی متر	</td>
+        <td style="font-weight: bold; font-size: 12px; color: #444040">متر مربع</td>
+        <td style="font-weight: bold; font-size: 12px; color: #444040;">4.800.000 / 4.900.000
+</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+
+
+<div class="container-fluid  py-1">
+  <div class="container-fluid text-end  mb-4 p-5">
+    <h3 class="mb-4" style="font-family: vazirbold; ">  مزایای استفاده از حفاظ شیشه ای هنزا
+
+    </h3>
+  <p style="font-family:  vazirgl; font-size: 15px;"> از جمله مزایای این حفاظ شیشه ای می توان به قابلیت نصب پایه ها در حالت های مختلف اشاره نمود.( مانند نصب بر روی کف ، نصب از بغل بر روی جداره ی جانبی،نصب با زاویه های مختلف و…)
+
+
+  </p>
+  <p style="font-family:  vazirgl; font-size: 15px;">شما می توانید طول پایه ها را نیز با توجه به نوع و انتخاب خود تغییر دهید و به صورت سفارشی نوع پایه مورد نظر را انتخاب نمایید.
+
+</p>
+<p style="font-family:  vazirgl; font-size: 15px;">از دیگر مزایای این نرده شیشه ای سرعت نصب بالا می باشد. زیرا نصب به صورت روکار بوده و نیازی به تخریب کف نمی باشد.
+
+</p>
+<h4 style="font-family:  vazirbold;" >مکان های قابل استفاده از جانپناه شیشه ای هنزا
+</h4>
+<ul style="list-style-type: disc; padding-left:0px;" style="font-family:  vazirmedium; font-size: 17px;">
+  <li>تراس.</li>
+  <li>راه پله.</li>
+  <li>اطراف استخر.</li>
+  <li>روف گاردن. </li>
+  <li> بالکن.
+</li>
+</ul>
+
+
+
+<div class="container m-3 p-3">
+  <div class="row">
+    <div class="col-12 col-md-4">
+      <img src="./public/img/henza/im3.png" class="img-fluid" alt="عکس 1" />
+    </div>
+    <div class="col-12 col-md-4">
+      <img src="./public/img/henza/im4.png" class="img-fluid" alt="عکس 2" />
+    </div>
+   
+  </div>
+</div>
+
+<div style="font-family: vazirbold; margin-top: 40px;">
+   <h4>اجزای سیستم نرده شیشه ای هنزا
+</h4> 
+</div>
+<div style="font-family: vazirgl; margin-top: 10px;">1- پروفیل اصلی (H شکل) پایه های هنزا.
+
+</div>
+<div  style="font-family: vazirgl; margin-top: 10px;">2- در پوش پایه ها.
+
+</div>
+<div  style="font-family: vazirgl; margin-top: 10px;">3- قطعات اتصال پایه به کف.
+
+</div>
+<div  style="font-family: vazirgl; margin-top: 10px;">4- قطعه نشیمن شیشه از متریال پلی آمید.
+
+</div>
+<div  style="font-family: vazirgl; margin-top: 10px;">5- نوار درزگیر از متریال PVC.
+
+</div>
+<div class="row g-0  d-flex align-items-center justify-content-center ">
+    <img src="./public/img/henza/im5.png" alt=""  style="width: 350px; height: 350px; margin-top: 50px;">
+</div>
+
+
+
+
+
+ <div class="container-fluid bg-primary bg-opacity-10 py-4" style="margin-top: 50px;">
+  <div class="container-fluid text-end">
+    <!-- تیتر -->
+    <h3 class="mb-4" style="font-family: vazirbold;"> مشخصات فنی اجزاء جان پناه شیشه ای هنزا
+ 
+</h3>
+
+    <!-- 4 عکس کنار هم -->
+   <div class="container py-4">
+    <!-- ردیف اول: ۳ عکس -->
+    <div class="row mb-3">
+      <div class="col-md-4">
+        <img src="./public/img/henza/it1.png" class="img-fluid" alt="عکس ۱" style="width: 300px; height: 300px;">
+      </div>
+      <div class="col-md-4">
+        <img src="./public/img/henza/it2.png" class="img-fluid rounded" alt="عکس ۲" style="width: 300px; height: 300px;">
+      </div>
+      <div class="col-md-4">
+        <img src="./public/img/henza/it3.png" class="img-fluid rounded" alt="عکس ۳" style="width: 300px; height: 300px;">
+      </div>
+    </div>
+
+    <!-- ردیف دوم: ۲ عکس -->
+    <div class="row">
+      <div class="col-md-4">
+        <img src="./public/img/henza/it4.png" class="img-fluid rounded" alt="عکس ۴" style="width: 300px; height: 300px;">
+      </div>
+      <div class="col-md-4">
+        <img src="./public/img/henza/it5.png" class="img-fluid rounded" alt="عکس ۵" style="width: 300px; height: 300px;">
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+
+
+    <!-- 4 عکس کنار هم -->
+    <div class="row g-3 justify-content-center">
+
+
+<div class="container " style="margin-top: 70px;">
+
+    <h4 style="font-family: vazirbold;">  مراحل و جزئیات نصب نرده شیشه ای Henza
+
+</h4>
+    <p style="font-family:  vazirgl; font-size: 15px;">ابتدا پایه های نگهدارنده شیشه را با فاصله و زاویه مشخص بر روی کف نصب می کنیم.فواصل پایه های نگهدارنده و نوع شیشه بکار رفته در این نوع نرده شیشه ای ، کاملا ارتباط مستقیمی با محل نصب و نوع کاربری پروژه مورد نظر دارد.
+
+</p>
+<p style="font-family:  vazirgl; font-size: 15px;">
+سپس شیشه های سکوریت یا لمینت را با ابزار مخصوص داخل پایه ها فیکس می کنیم.ودر آخر هندریل مناسب را بر روی شیشه نصب می کنیم.
+
+</p>
+
+<p style="font-family:  vazirgl; font-size: 15px;">  سپس قطعات داخلی شامل لاستیک های ضربه گیر و گوه ها در محل خود قرار می‌گیرند. در این مرحله از نصب نرده شیشه ای، شیشه های در محل خود جایگذاری می شوند. و سپس توسط پیچ های تنظیم فشار شیشه های فیکس و رگلاژ می‌گردند.
+
+</p>
+<p style="font-family:  vazirgl; font-size: 15px;">
+    در مرحله آخر با توجه به انتخاب کارفرما هندریل روی شیشه های برش خورده و در محل خود نصب می‌گردد.
+
+
+</p>
+</div>
+
+
+
+  <!-- گالری عکس ها -->
+ <div class="container mt-5">
+  <div class="row">
+    <div class="col-6 col-md-4 mb-3">
+      <img src="./public/img/henza/sl1.png" class="img-fluid" alt="عکس 1" />
+    </div>
+    <div class="col-6 col-md-4 mb-3">
+      <img src="./public/img/henza/sl2.png" class="img-fluid" alt="عکس 2" />
+    </div>
+    <div class="col-6 col-md-4 mb-3">
+      <img src="./public/img/henza/sl3.png" class="img-fluid" alt="عکس 3" />
+    </div>
+    <div class="col-6 col-md-4 mb-3">
+      <img src="./public/img/henza/sl4.png" class="img-fluid" alt="عکس 4" />
+    </div>
+    <div class="col-6 col-md-4 mb-3">
+      <img src="./public/img/henza/sl5.png" class="img-fluid" alt="عکس 5" />
+    </div>
+    <div class="col-6 col-md-4 mb-3">
+      <img src="./public/img/henza/sl6.png" class="img-fluid" alt="عکس 6" />
+    </div>
+  </div>
+</div>
+
+
+</div>
+
+
+
+<div class="container-fluid  mt-5  p-5 text-end bg-primary bg-opacity-10">
+  <!-- h5 اول -->
+  <h5 style="font-family: vazirbold;">  هندریل چیست؟ 
+</h5>
+  <p style="font-family:  vazirgl; font-size: 15px;">
+هندریل یا دست انداز ریلی است که بر روی پایه،دیوار و یا نرده های شیشه ای نصب و ثابت می شود،از هندریل به عنوان تکیه گاه یا راهنما استفاده می شود تا در هنگام پیاده روی و بالا یا پایین رفتن از پله باعث حفظ تعادل شود.    
+  </p>
+  <p style="font-family:  vazirgl; font-size: 15px;">
+هندریل های استفاده شده در نرده های شیشه ای از جنس آلومینیوم می باشد. و مانند تصاویر زیر دارای انواع مختلفی می باشد که با توجه به نوع معماری قابل تغییر است.
+
+
+</p>
+<p style="font-family: vazirgl; font-size: 15px;">همچنین انواع مختلفی از براکت های اتصال لوله های استیل به شیشه نیز در این مجموعه وجود دارند. که می توانید با انتخاب آنها تلفیق زیبایی از شیشه و لوله استیل به عنوان دست انداز ایجاد نمایید.
+
+</p>
+ 
+
+  <h5 class="mt-4" style="font-family: vazirbold;">مزایای هندریل آلومینیومی</h5>
+
+  <!-- لیست ساده -->
+  <ol class="mb-4 ps-3" style="font-family:  vazirgl; font-size: 15px; margin-top: 10px;">
+    <li style="margin-top: 10px;">سبک بودن.</li>
+    <li style="margin-top: 10px;">ضد زنگ بودن.</li>
+    <li style="margin-top: 10px;">تنوع شکل و رنگ.</li>
+    <li style="margin-top: 10px;">ماندگاری بالا مخصوصا در مناطق مرطوب (پنج برابر آهن و استیل).</li>
+    <li style="margin-top: 10px;">قابل تعویض و بازیافت.</li>
+  </ol>
+
+
+  <!-- سه عکس وسط چین -->
+  <div class="row mb-3">
+    <div class="col-12 col-md-4 mb-3 mb-md-0">
+      <img src="./public/img/espigot/ax1.png" alt="عکس 1" class="img-fluid rounded mx-auto d-block" />
+    </div>
+    <div class="col-12 col-md-4 mb-3 mb-md-0">
+      <img src="./public/img/espigot/ax2.png" alt="عکس 2" class="img-fluid rounded mx-auto d-block" />
+    </div>
+    <div class="col-12 col-md-4">
+      <img src="./public/img/espigot/ax3.png" alt="عکس 3" class="img-fluid rounded mx-auto d-block" />
+    </div>
+  </div>
+
+  <!-- توضیحات -->
+  <p style="font-family:  vazirgl; font-size: 15px;">شرکت مانا نما با تجربه ای در حدود 10 سال در زمینه اجرای سیستم های مدرن نرده های شیشه ای روش های مختلفی جهت نصب و اجرای این سیستم ها را به اجرا در آورده و در پروژه های متعدد خود در خدمت معماران و کارفرمایان خود تجربه و خدمتی ماندگار بر جا گذاشته است و از سرمایه های ماندگار این مجموعه تداوم همکاری با کارفرمایان گرامی می‌باشد که بی شک از مهمترین سرمایه های هر مجموعه ای می‌باشد.
+  </p>
+
+  <p style="font-family: vazirgl; font-size: 15px;">به منظور دریافت مشاوره رایگان و دیتیل های اجرایی با ما تماس حاصل فرمایید .
+
+
+
+  </p>
+  <p style="font-family:  vazirgl; font-size: 15px;"> برای بازدید از پروژه های در حال اجرا از صفحه اینستاگرام مانا نما بازدید فرمایید.
+
+
+</p>
+
+
+
+
+</div>
+<div class="container">
+    <div class="text-end mb-0 title-with-line" style="margin-top: 50px;">
+      <h5 class="m-4 mt-4" style="font-family: vazirbold; "> پروژه های نرده شیشه ای هنزا
+  </h5>
+      <div class="line-light"></div>
+    </div>
+
+
+
+    <script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

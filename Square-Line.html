@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.min.css">
+
+    <style>
+ .menu-placeholder {
+      height: 150px; /* فقط ارتفاع ثابت */
+    }
+
+  
+    /* عکس تمام صفحه */
+    .full-image {
+  width: 100%;
+  height: 90vh;
+    background-image: url(./public/img/image.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover; 
+    
+      position: relative;
+    }
+
+   
+   .overlay-text {
+    position: absolute;
+    bottom: 70px; /* پایین */
+    left: 50px;   /* سمت چپ */
+    color: white;
+    font-weight: normal;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeMoveUp 1.5s ease forwards;
+    animation-delay: 1s; /* تاخیر ۱ ثانیه */
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  @keyframes fadeMoveUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .scale-on-hover {
+    transition: transform 0.5s ease;
+  }
+  .scale-on-hover:hover {
+    transform: scale(1.1);
+  }
+
+
+
+  @media (max-width: 576px) {
+  p.display-4 {
+    font-size: 1.75rem;
+  }
+}
+
+
+ .row.no-gutters {
+    margin-right: 0;
+    margin-left: 0;
+  }
+  .row.no-gutters > [class*='col-'] {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .image-container {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    height: 220px;
+  }
+
+
+
+  /* اسکیل عکس روی هاور */
+   .scale-img {
+      transition: transform 1s ease;
+      
+    }
+    .scale-img:hover {
+      transform: scale(1.1); /* بزرگ شدن هنگام هاور */
+    }
+
+
+
+      @font-face {
+        font-family: vazirmatn;
+        src: url(./public/font/Vazirmatn-Black.ttf);
+        src: url(./public/font/Vazirmatn-Bold.ttf);
+        src: url(./public/font/Vazirmatn-ExtraBold.ttf);
+        src: url(./public/font/Vazirmatn-ExtraLight.ttf);
+        src: url(./public/font/Vazirmatn-Light.ttf);
+        src: url(./public/font/Vazirmatn-Medium.ttf);
+        src: url(./public/font/Vazirmatn-Regular.ttf);
+        src: url(./public/font/Vazirmatn-SemiBold.ttf);
+        src: url(./public/font/Vazirmatn-Thin.ttf);
+        
+      }
+
+     
+   
+@font-face {
+  font-family: vazirgl;
+  src: url(./public/font/Vazirmatn-Regular.ttf);
+}
+
+   
+@font-face {
+  font-family: vazirbold;
+  src: url(./public/font/Vazirmatn-Bold.ttf);
+}
+     
+
+ 
+ 
+  
+ 
+  
+
+  
+</style>
+</head>
+<body dir="rtl">
+
+
+
+
+<div class="menu-placeholder"></div>
+
+  <!-- عکس تمام صفحه با متن h1 سمت چپ -->
+  <div class="full-image">
+   
+    <h1 class="overlay-text"> نرده شیشه ای اسکوئر لاین Square-Line</h1>
+  </div>
+
+
+<div class="container mt-5 pt-5">
+  <div class="row align-items-center justify-content-between flex-column  flex-md-row">
+    
+    <!-- سمت راست: عنوان -->
+    <div class="col-md-6 flex-column text-end mb-3 mb-md-0 " style="font-family: vazirbold; color: rgb(95, 95, 153);">
+      <h1 class="h3" > نرده شیشه ای اسکوئر لاین Square-Line
+
+
+ 
+</h1>
+    </div>
+    
+    <!-- سمت چپ: دکمه وسط‌چین در موبایل -->
+    <div class="col-md-6 flex-column text-start text-md-start text-center">
+      <a href="#" class="btn btn-primary px-4 py-2">
+        مشاوره رایگان و ثبت سفارش
+      </a>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+<div class="container-fluid bg-primary bg-opacity-10 py-5" style="margin-top: 50px;">
+  <div class="container text-right">
+    <h3 class="mb-3" style="font-family: vazirbold;"> معرفی سیستم 
+
+</h3>
+<p class="mb-4" style="font-family: vazirgl; font-size: 15px;">  
+سیستم نرده شیشه ای اسکوئر لاین Square-Line یک محصول بسیار حرفه ای می باشد که با پایداری و ظرافت، دوام بالا و کاملا منطبق بر استاندارد های ایمنی روز دنیا طراحی و ساخته شده و کامل قابلیت استفاده در ساختمان‌ها با کاربری های مختلف را دارا می‌باشد، پایه‌های نگهدارنده از استیل 304 که یک آلیاژ بسیار مناسب و مقاوم در برابر زنگ زدگی می باشد ساخته شده‌اند و می‌توانند بر روی کف‌ با متریال های مختلف نصب شود.
+</p>
+    
+
+<p class="mt-2" style="font-family: vazirgl;">
+با وجود نمای زیبای هندسی نرده شیشه ای Square-Line این سیستم 100% مدرن است. هندریل‌های صاف آن این موضوع را ثابت می‌کند که برای یک طراحی زیبا نیازی به پیچیدگی نمی‌باشد. در واقع خلوص و سادگی اجزای این نرده باعث می‌شود تا یک احساس قدرتمند در اجرا و تنظیمات آن داشته باشید.
+
+</p>
+<p class="mt-2" style="font-family: vazirgl;"> شما می‌توانید با توجه به پروژه خود سیستم حفاظ شیشه ای خط مربع را با اشکال هندسی مختلف ترکیب کنید تا یک نمای مرتبط با طرح و خواسته خود برسید، امکان استفاده از اجزای مختلف و اتصالات در حالت های مختلف از جمله قابلیت های این محصول می باشد. هم چنین در این سیستم می توانید از متریال دیگر جهت نصب در بین فضای خالی پایه ها استفاده نمایید به عنوان مثال می توانید از میله‌ و کابل کششی به جای شیشه استفاده کنید.
+
+</p>
+
+<p class="mt-2" style="font-family: vazirgl;" >با توجه به پروژه شما و نیرویی که شیشه قرار است تحمل کنند که به نوع کاربری و تجمع افراد در محل نصب نرده شیشه ای ارتباط مستقیم دارد، ابعاد اجزای نگهدارنده مشخص می‌شود(در بعضی پروژه ها از اتصالات نقطه ای و در بعضی از گیره های نگهدارنده استفاده می شود.) برای پروژه‌های سنگین تر و محل های بسیار شلوع از ابعاد بزرگتر و ضخامت های بالاتر استفاده می‌شود اما در هر صورت ترکیب زیبای این مدل حس زیبایی و خرسندی را منتقل می‌کنند.
+
+</p>
+
+
+ 
+
+    <div class="container mt-5" >
+    <div class="row g-3">
+      <div class="col-12 col-md-4" >
+        <img src="./public/img/esquer-line/معرفی1.png" alt="عکس 3" class="img-fluid  scale-img" style="width: 400px;"/>
+      </div>
+      <div class="col-12 col-md-4">
+        <img src="./public/img/esquer-line/معرفی 2.png" alt="عکس 3" class="img-fluid  scale-img" style="width: 400px;" />
+      </div>
+    <div class="col-12 col-md-4">
+        <img src="./public/img/esquer-line/معرفی 3.png" alt="عکس 3" class="img-fluid  scale-img" style="width: 400px;" />
+      </div>
+
+
+      <div class="mt-3 py-5">
+        <h3 class="mb-2" style="font-family: vazirbold; margin-right: 25px;">مزایای نرده شیشه ای اسکوئر لاین</h3>
+      <ul style="font-family: vazirgl;"  class="mt-3">
+        <li class="mt-2">ساخت و مونتاژ قطعات در کارخانه صورت میگرید و درکارگاه هیچگونه عملیاتی رو پایه ها صورت نمیگیرد.</li>
+        <li class="mt-2">دارای فرم های مختلف در پروفیل دست انداز.
+</li>
+        <li class="mt-2">قابلیت ترکیب با اجزای دیگر.
+</li>
+        <li class="mt-2">قابلیت استفاده از سیستم نورپردازی برای هندریل‌ها.
+</li>
+        <li class="mt-2">سیستم مدولار.
+</li>
+        <li class="mt-2">قابلیت استفاده از سیستم‌های مختلف میله و کابل کششی و شیشه برای پر کردن فاصله خالی بین پایه‌ ها.
+</li>
+        <li class="mt-2">تست شده برای کنترل نیروی خطی تا 1KN.
+</li>
+</ul>
+      </div>
+    </div>
+  </div>
+  </div>
+
+</div>
+
+  
+<div class="container">
+  <h3 class="mt-5" style="font-family: vazirbold;">اجزای سیستم حفاظ شیشه ای اسکوئر لاین</h3>
+
+<div class="mt-3" style="font-family: vazirgl;">قطعات اتصال به کف.</div>
+<div class="mt-3" style="font-family: vazirgl;">پایه های اصلی نگهدارنده.</div>
+<div class="mt-3" style="font-family: vazirgl;"> قطعات نگهدارنده جهت اتصال شیشه به پایه.</div>
+<div class="mt-3" style="font-family: vazirgl;"> قطعات فیکس کننده شیشه.</div>
+</div>
+
+
+
+
+ <div class="container mt-4">
+      <!-- ردیف اول تصاویر -->
+      <div class="row">
+        <div class="col-lg-3 col-md-4 col-sm-6 col-12 mb-4">
+          <img src="./public/img/esquer-line/اجزای سیستم 1.png" class="img-fluid rounded" alt="تصویر ۱">
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 col-12 mb-4">
+          <img src="./public/img/esquer-line/اجزای سیستم 2.png" class="img-fluid rounded" alt="تصویر ۲">
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 col-12 mb-4">
+          <img src="./public/img/esquer-line/اجزای سیستم 3.png" class="img-fluid rounded" alt="تصویر ۳">
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 col-12 mb-4">
+          <img src="./public/img/esquer-line/اجزای سیستم 4.png" class="img-fluid rounded" alt="تصویر ۴">
+        </div>
+      </div>
+ 
+    </div>
+ 
+
+
+
+ <div class="container-fluid  bg-primary bg-opacity-10 mt-5 py-4">
+  <div class="container-fluid text-end">
+    <!-- تیتر -->
+    <h3 class="mb-4" style="font-family: vazirbold;">مشخصات فنی </h3>
+<p class="mt-3" style="font-family: vazirgl;">اجزا و قطعات این محصول تمامی از استیل 304 تولید شده اند که آلیاژی بسیار مقاوم در مقابل خوردگی و زنگ زدگی می باشند. این امکان وجود دارد که برای محیط که بسیار شرجی که در معرض خوردگی هستند از آلیاژ 316 که مقاومت بالاتری در برابر عوامل محیطی دارد استفاده نمود.</p>
+    <!-- 4 عکس کنار هم -->
+    <div class="row p-3" >
+      <div class="col-12 col-md-4 py-3" >
+        <img src="./public/img/esquer-line/مشخصات فنی 1.png" alt="عکس 1" class="img-fluid" style="width: 340px; height: 340px; ">
+      </div>
+      <div class="col-12 col-md-4 py-3">
+        <img src="./public/img/esquer-line/مشخصات فنی 2.png" alt="عکس 2" class="img-fluid" style="width: 340px; height: 340px;">
+      </div>
+      <div class="col-12 col-md-4 py-3">
+        <img src="./public/img/esquer-line/مشخصات فنی 3.png" alt="عکس 3"  class="img-fluid" style="width: 340px; height: 340px;">
+      </div>
+     
+    </div>
+  </div>
+</div>
+
+<div class="mt-3 p-5">
+    
+    <h3 class="mt-2" style="font-family: vazirbold;">مراحل و جزئیات نصب حفاظ شیشه ای Square-Line</h3>
+    <div class="mt-2" style="font-family: vazirgl;">1- نصب پایه ها و قطعات اتصال پایه به کف سازی.</div>
+    <div class="mt-2" style="font-family: vazirgl;">2- نصب قطعات اتصال شیشه به پایه.</div>
+    <div class="mt-2" style="font-family: vazirgl;">3- جایگذاری شیشه ها.</div>
+    <div class="mt-2" style="font-family: vazirgl;">4- فیکس نمودن شیشه ها.</div>
+    <div class="mt-2" style="font-family: vazirgl;">5- نصب پروفیل دست انداز یا هندریل.</div>
+
+</div>
+
+
+
+
+<div class="container mt-4">
+      <!-- ردیف اول تصاویر -->
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3">
+        <div class="col mb-4">
+          <img src="./public/img/esquer-line/مراحل نصب1.png" class="img-fluid rounded" alt="تصویر ۱">
+        </div>
+        <div class="col mb-4">
+          <img src="./public/img/esquer-line/مراحل نصب 2.png" class="img-fluid rounded" alt="تصویر ۲">
+        </div>
+        <div class="col mb-4">
+          <img src="./public/img/esquer-line/مراحل نصب 3.png" class="img-fluid rounded" alt="تصویر ۳">
+        </div>
+      </div>
+      <!-- ردیف دوم تصاویر -->
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3">
+        <div class="col mb-4">
+          <img src="./public/img/esquer-line/مراحل نصب 5.png" class="img-fluid rounded" alt="تصویر ۴">
+        </div>
+        <div class="col mb-4">
+          <img src="./public/img/esquer-line/مراحل نصب 5.png" class="img-fluid rounded" alt="تصویر ۵">
+        </div>
+        
+      </div>
+    </div>
+
+
+    <div class="container">
+        <p class="mt-5" style="font-family: vazirgl;">شرکت مانا نما با تجربه ای در حدود 10 سال در زمینه اجرای سیستم های مدرن نرده های شیشه ای روش های مختلفی جهت نصب و اجرای این سیستم ها را به اجرا در آورده و در پروژه های متعدد خود در خدمت معماران و کارفرمایان خود تجربه و خدمتی ماندگار بر جا گذاشته است و از سرمایه های ماندگار این مجموعه تداوم همکاری با کارفرمایان گرامی می باشد که بی شک از مهمترین سرمایه های هر مجموعه ای می باشد.
+
+        </p>
+        <p class="mt-2" style="font-family: vazirgl;">به منظور دریافت مشاوره و دیتایل های اجرایی می توانید با ما تماس حاصل فرمایید.
+
+</p>
+        <p class="mt-2" style="font-family: vazirgl;">برای بازدید از پروژه های در حال اجرا از صفحه اینستاگرام مانا نما بازدید فرمایید.
+
+</p>
+    </div>
+
+
+
+
+    <script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

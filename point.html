@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.min.css">
+
+
+
+    <style>
+
+         /* جای خالی برای منو */
+    .menu-placeholder {
+      height: 150px; /* فقط ارتفاع ثابت */
+    }
+
+
+
+
+  
+    /* عکس تمام صفحه */
+    .full-image {
+  width: 100%;
+  height: 90vh;
+    background-image: url(./public/img/point.img);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover; 
+    
+      position: relative;
+    }
+
+   
+   .overlay-text {
+    position: absolute;
+    bottom: 70px; /* پایین */
+    left: 50px;   /* سمت چپ */
+    color: white;
+    font-weight: normal;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeMoveUp 1.5s ease forwards;
+    animation-delay: 1s; /* تاخیر ۱ ثانیه */
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  @keyframes fadeMoveUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .scale-on-hover {
+    transition: transform 0.5s ease;
+  }
+  .scale-on-hover:hover {
+    transform: scale(1.1);
+  }
+
+
+
+  @media (max-width: 576px) {
+  p.display-4 {
+    font-size: 1.75rem;
+  }
+}
+
+
+ .row.no-gutters {
+    margin-right: 0;
+    margin-left: 0;
+  }
+  .row.no-gutters > [class*='col-'] {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .image-container {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    height: 220px;
+  }
+
+  .image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+    border-radius: 0;
+    display: block;
+  }
+
+  /* اسکیل عکس روی هاور */
+  .image-container:hover img {
+    transform: scale(1.1);
+  }
+
+  /* دکمه داخل عکس، پایین، مخفی تا هاور */
+  .image-btn {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* نمایش دکمه روی هاور */
+  .image-container:hover .image-btn {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+
+ body, html {
+      height: 100%;
+      margin: 0;
+    }
+    .video-container {
+      padding-top: 40px; /* فاصله 40 پیکسل از بالا */
+      height: calc(100vh - 40px); /* کل ارتفاع صفحه منهای 40 پیکسل */
+    }
+    .ratio {
+      height: 100%;
+    }
+
+
+
+  
+
+      @font-face {
+        font-family: vazirmatn;
+        src: url(./public/font/Vazirmatn-Black.ttf);
+        src: url(./public/font/Vazirmatn-Bold.ttf);
+        src: url(./public/font/Vazirmatn-ExtraBold.ttf);
+        src: url(./public/font/Vazirmatn-ExtraLight.ttf);
+        src: url(./public/font/Vazirmatn-Light.ttf);
+        src: url(./public/font/Vazirmatn-Medium.ttf);
+        src: url(./public/font/Vazirmatn-Regular.ttf);
+        src: url(./public/font/Vazirmatn-SemiBold.ttf);
+        src: url(./public/font/Vazirmatn-Thin.ttf);
+        
+      }
+
+      @font-face {
+        font-family: vazirmn;
+        src: url(./public/font/Vazirmatn-SemiBold.ttf);
+      }
+   
+@font-face {
+  font-family: vazirgl;
+  src: url(./public/font/Vazirmatn-Regular.ttf);
+}
+
+      @font-face {
+        font-family: vazirexlght;
+        src: url(./public/font/Vazirmatn-ExtraLight.ttf);      }
+@font-face {
+  font-family: vazirbold;
+  src: url(./public/font/Vazirmatn-Bold.ttf);
+}
+     
+
+@font-face {
+  font-family: vazirblack;
+  src: url(./public/font/Vazirmatn-Black.ttf);
+}
+
+
+
+
+@font-face {
+  font-family: vazirmedium;
+  src: url(./public/font/Vazirmatn-Medium.ttf);
+}
+
+
+@font-face {
+  font-family: vazirlight;
+  src: url(./public/font/Vazirmatn-ExtraLight.ttf);
+}
+
+
+
+
+
+ .title-with-line {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem; /* فاصله بین خط و متن */
+    }
+    .line-light {
+      flex-grow: 1; /* خط تا آخر فضا کشیده میشه */
+      height: 2px; /* ضخامت خط */
+      background-color: #ddd; /* رنگ خیلی لایت خاکستری */
+      border-radius: 1px;
+    }
+    </style>
+</head>
+
+
+
+
+
+
+
+<body dir="rtl">
+    
+
+
+
+
+
+  <div class="menu-placeholder"></div>
+
+  <!-- عکس تمام صفحه با متن h1 سمت چپ -->
+  <div class="full-image">
+   
+    <h1 class="overlay-text" style="font-family: vazirbold;"> نرده شیشه ای فیکس پوینت
+</h1>
+  </div>
+
+
+<div class="container mt-4" style="font-family: matnvazir; ">
+  <div class="d-flex flex-wrap    gap-2" dir="rtl">
+    <!-- لینک‌های مسیر -->
+    <div class="breadcrumb-links d-flex " >
+      <a href="#" class="text-decoration-none text-primary" style="font-family: vazirgl ;font-weight: bold; ">خانه</a>
+      <span class="mx-1">/</span>
+      <a href="#" class="text-decoration-none text-primary" style="font-family: vazirgl; font-weight: bold;">محصولات</a>
+      <span class="mx-1">/</span>
+      <a href="#" class="text-decoration-none text-primary" style="font-family: vazirgl; font-weight: bold;">نرده شیشه‌ای 
+      </a>
+      <span>/</span>
+    </div>
+
+    <!-- متن ادامه‌ی مسیر -->
+    <div class="text-muted small" style="font-family: vazirbold;">
+نرده شیشه ای فیکس پوینت </div>
+  </div>
+</div>
+
+
+
+
+<div class="container mt-5 pt-5">
+  <div class="row align-items-center justify-content-between flex-column  flex-md-row">
+    
+    <!-- سمت راست: عنوان -->
+    <div class="col-md-6 flex-column text-end mb-3 mb-md-0" style="font-family: vazirbold;">
+      <h1 class="h3" >نرده شیشه ای پوینت فیکس Point fix</h1>
+    </div>
+    
+    <!-- سمت چپ: دکمه وسط‌چین در موبایل -->
+    <div class="col-md-6 flex-column text-start text-md-start text-center">
+      <a href="#" class="btn btn-primary px-4 py-2">
+        مشاوره رایگان و ثبت سفارش
+      </a>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+<div class="container-fluid bg-primary bg-opacity-10 py-5" style="margin-top: 50px;">
+  <div class="container text-right">
+    <h3 class="mb-3" style="font-family: vazirbold;">معرفی سیستم نرده یا حفاظ شیشه ای  پوینت فیکس</h3>
+<p class="mb-4" style="font-family: vazirgl; font-size: 15px;">نرده شیشه ای point fix یا سیستم اتصالات نقطه ای (که اصطلاحا به آن فیکس پوینت می گویند) یکی از مدرن ترین انواع نرده شیشه ای می باشد. در این نوع نرده، شیشه ها در محل های اتصال به بدنه سوراخکاری میشوند و قطعات نگهدارنده شیشه از محل این سوراخکاری ها به بدنه جانبی متصل میگردند.
+
+</p>
+    </p>
+    <p style="font-family:  vazirgl; font-size: 15px;">از جمله مهمترین مسائلی که در نصب نرده شیشه ای فیکس پوینت باید به آن توجه نمود دیتیل های مناسب اتصال قطعات به بدنه جانبی سطوح می باشد که نیاز به در نظر گرفتن زیر سازی های مناسب جهت تامین امنیت و ایستایی کافی دارند.
+
+    </p>
+   
+
+    <div class="animated-image mx-auto" style="width: 350px; height: 350px; overflow: hidden; margin-top: 20px;">
+      <img src="./public/img/po.2.png" alt="عکس متحرک" class="img-fluid scale-on-hover" />
+    </div>
+  </div>
+</div>
+
+
+<div class="container my-4" >
+  <h3 style="font-family: vazirbold;">قیمت نرده شیشه ای فیکس پوینت</h3>
+ <p style="font-family:  vazirgl; font-size: 15px;" >قیمت این نوع نرده مانند تمامی نرده ها به عوامل مختلفی مانند نوع پروفیل نگهدارنده، نوع شیشه، هزینه نصب، هزینه حمل و نقل و… بستگی دارد. شما می‌توانید در مقاله قیمت نرده شیشه ای تمام عوامل موثر در تعیین قیمت نهایی را بررسی نمایید و در آخر قیمت نهایی هر یک از نرده های شیشه ای را مشاهده کنید.
+
+ </p>
+ <p style="font-family:  vazirgl; font-size: 15px;">در ادامه به بررسی حدودی قیمت نرده شیشه ای فیکس پوینت میپردازیم. قیمت های اعلام شده در تابستان 1404 و جهت نصب نرده ها در تهران میباشد. جهت دریافت قیمت دقیق این نوع نرده با توجه به پروژه خود با کارشناسان مانا نما در تماس باشید.
+
+ </p>
+
+  <table class="table w-100 table-bordered" style="font-family:  vazirgl; font-size: 15px;" >
+    <thead class="bg-primary text-white">
+      <tr>
+        <th style="background-color:rgb(9, 112, 140); color: whitesmoke; font-size: 14px; font-family: vazirmatn;">نوع پروفیل</th>
+        <th style="background-color:rgb(9, 112, 140); color: whitesmoke; font-size: 14px;">نوع شیشه</th>
+        <th style="background-color:rgb(9, 112, 140); color: whitesmoke; font-size: 14px;">واحد</th>
+        <th style="background-color:rgb(9, 112, 140); color: whitesmoke; font-size: 14px;"> قیمت (تومان)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="color: #838181; font-weight: bold; font-size: 12px;">4 عدد قطعه فیکس پوینت	</td>
+        <td style="color:#838181 ;font-weight: bold; font-size: 12px;">سکوریت 10 میلی متر/ 12 میلیمتر	</td>
+        <td style="color:#838181 ;font-weight: bold; font-size: 12px;"> متر مربع</td>
+        <td style="color:#838181 ;font-weight: bold; font-size: 12px;">3.600.000 / 4.000.000</td>
+      </tr>
+      <tr>
+        <td style="font-weight: bold; font-size: 12px; color: #444040">4 عدد قطعه فیکس پوینت	</td>
+        <td style="font-weight: bold; font-size: 12px; color: #444040" >سکوریت لمینت 2 لایه 6 میلی متر/ 2 لایه 8 میلی متر	</td>
+        <td style="font-weight: bold; font-size: 12px; color: #444040">متر مربع</td>
+        <td style="font-weight: bold; font-size: 12px; color: #444040;">5.400.000 / 5.600.000
+</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+
+
+<div class="container-fluid  py-1">
+  <div class="container-fluid text-end  p-5 bg-primary bg-opacity-10 mb-3">
+    <h5 class="mb-4" style="font-family: vazirbold; font-size: 17px;"> اجزای سیستم جان پناه فیکس پوینت
+    </h5>
+  <p style="font-family:  vazirgl; font-size: 15px;">قطعات اتصال نقطه ای یا پوینت فیکس از اجزای مختلفی تشکیل شده اند و در فرم های مختلفی تولید می‌گردند معمولا این قطعات از یک قطعه ثابت که قابل رگلاژ و تغییر طول می‌باشد تهیه می‌شوند که در ابتدا به جداره مورد نظر توسط یک پیچ با سایز متناسب با نوع کاربری متصل می‌شود، این قطعات از این رو قابلیت رگلاژ را دارند که امکان فراهم نمودن یک سطح کاملا یکسان را بوجود آورند و خطای موجود در جداره‌ ی مورد نظر را برطرف نمایند.
+
+  </p>
+
+<div class="container m-3 p-5">
+  <div class="row">
+    <div class="col-12 col-md-4">
+      <img src="./public/img/row1.png" class="img-fluid" alt="عکس 1" />
+    </div>
+    <div class="col-12 col-md-4">
+      <img src="./public/img/row2.png" class="img-fluid" alt="عکس 2" />
+    </div>
+    <div class="col-12 col-md-4">
+      <img src="./public/img/row3.png" class="img-fluid" alt="عکس 3" />
+    </div>
+  </div>
+</div>
+<p style="font-family:  vazirgl; font-size: 15px;">این قطعات در مدل های مختلفی طراحی و تولید می شود، به عنوان مثال به فرم دایره و یا مقطع مربعی با رنگ های مختلف ساخته می‌شود و همچنین دارای یک آچار مخصوص می‌باشند که در زمان فیکس نمودن قطعه و وارد نمودن فشار بیشتر از آن استفاده می‌شود و در نتیجه آن در قطعه کلاهک هیچگونه پیچ یا اتصالی دیده نمی‌شود و با روش فیکس مخفی نصب می‌شوند.
+
+</p>
+<p style="font-family:  vazirgl; font-size: 15px;">فواصل مناسب قطعات معمولا با توجه به نوع کاربری اعم از کاربری های پر رفت آمد و شلوغ مانند مجتمع های تجاری و یا محل کم تردد مانند ویلایی و شخصی می‌تواند متغیر باشد و قطر و سایز اتصالات نیز به این گونه موارد نسبت مستقیم داشته و در طراحی قطعات مورد استفاده قرار می‌گیرد.
+
+</p>
+
+ 
+
+<div class="container">
+  <div class="row">
+    <div class="col-12 col-md-4">
+      <img src="./public/img/اجزای-اصلی01.png" class="img-fluid" alt="عکس 1" />
+    </div>
+    <div class="col-12 col-md-4">
+      <img src="./public/img/اجزای-اصلی02.png" class="img-fluid" alt="عکس 2" />
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+<div class="container my-4  d-flex flex-column align-items-end">
+  <h5 class="mb-3 text-end w-100" style="font-family: vazirbold;">مزایای استفاده از حفاظ شیشه ای فیکس پوینت</h5>
+  <p style="font-family:  vazirgl; font-size: 15px;">عموما در هنگام نصب به دلیل وجود خطای انسانی و تراز نبودن محل نصب، تراز شیشه ها را نمی‌توان به صورت کاملا دقیق اجرا کرد ولی در حفاظ شیشه ای پوینت فیکس، این مورد قابل حل می باشد. زیرا فیکس پوینت ها قابل رگلاژ و تنظیم می‌باشند و برای نصب نرده شیشه ای بسیار مناسب هستند.
+
+</p>
+<p style="font-family:  vazirgl; font-size: 15px;"> قطعات استفاده شده در نرده های شیشه ای فیکس پوینت از جنس فولاد، آلومینیوم و استیل می‌باشد که در فرم و حالت های مختلف طراحی و تولید می‌گردند و همچنین در این جان پناه می‌توان از شیشه‌هایی با رنگ‌های مختلف استفاده کرد که با توجه به نوع کاربری و محل استفاده شما به صورت اختصاصی به مرحله طراحی و تولید در آیند.
+
+</p> 
+
+
+</div>
+
+
+
+
+
+<div class="container my-4 ">
+  <!-- تیتر -->
+  <h5 class="text-end mb-3" style="font-family: vazirbold;">فضاهای قابل استفاده از حفاظ شیشه ای فیکس پوینت</h5>
+
+  <p style="font-family:  vazirgl; font-size: 15px;">
+    از حفاظ شیشه ای فیکس پوینت می‌توان در ساختمان های اداری، مسکونی و همچنین در ویلا ها استفاده نمود. مکان‌های مورد استفاده عبارت اند از :
+
+</p>
+<ul style="list-style-type: disc; padding-left: 20px;" style="font-family:  vazirmedium; font-size: 15px;">
+  <li>تراس.</li>
+  <li>راه پله.</li>
+  <li>اطراف استخر.</li>
+  <li>روف گاردن. </li>
+  <li> بالکن.
+</li>
+</ul>
+
+
+  <!-- فاصله 50 پیکسل -->
+  <div style="height: 50px;"></div>
+
+  <!-- سه بخش عمودی هر کدوم تمام عرض -->
+
+</div>
+
+
+
+
+
+
+<div class="container-fluid  py-4">
+  <div class="container text-end">
+    <!-- تیتر -->
+    <h4  style="font-family: vazirbold;">مشخصات فنی نرده شیشه ای فیکس پوینت</h4>
+    <p style="font-family:  vazirgl; font-size: 15px;">پیش بینی و طراحی های اولیه در رابطه با زیر سازی این سیستم باعث می شود که نرده شیشه ای به اجرا درآمده نهایتا یک محصول کاملا استاندارد و مطابق با ضوابط و مسائل ایمنی باشد، چرا که امروزه در ایران با توجه به اجرای غیر اصولی و غیر مهندسی نرده شیشه ای، به هیچ عنوان ایمنی و کیفیت کافی علی رقم هزینه های بالای پرداخت شده از سوی کارفرما، تامین نمیگردد.
+
+    </p>
+
+    <p style="font-family:  vazirgl; font-size: 15px;">جهت دریافت دیتیل های نصب و فواصل استاندارد قطعات پوینت فیکس و ضخامت مناسب شیشه ها و همچنین روش نصب اصولی می‌توانید با ما در مجموعه مانا نما در تماس باشید و کارشناسان فنی ما مشاوره و بازدید رایگان را برای شما انجام خواهند داد.
+
+    </p>
+    <!-- 4 عکس کنار هم -->
+    <div class="row g-3 justify-content-center">
+      <div class="col-12 col-md-4">
+        <img src="./public/img/row5.png" alt="عکس 1" class="img-fluid w-100 rounded">
+      </div>
+      <div class="col-12 col-md-4">
+        <img src="./public/img/row6.png" alt="عکس 2" class="img-fluid w-100 rounded">
+      </div>
+      <div class="col-12 col-md-4">
+        <img src="./public/img/row7.png" alt="عکس 3" class="img-fluid w-100 rounded">
+      </div>
+     
+    </div>
+  </div>
+</div>
+  </div>
+
+<div class="container mt-4">
+
+    <h4 style="font-family: vazirbold;"> مراحل نصب و اجرای سیستم حفاظ شیشه ای فیکس پوینت</h4>
+    <p style="font-family:  vazirgl; font-size: 15px;">در هنگام نصب حفاظ شیشه ای فیکس پوینت ابتدا شیشه ها در محل های اتصال به بدنه سوراخکاری می‌شوند تا قطعات نگهدارنده شیشه از محل این سوراخکاری ها به بدنه جانبی متصل می‌گردند.
+
+</p>
+<p style="font-family:  vazirgl; font-size: 15px;">سپس از واشر های تفلونی به منظور جلوگیری از اتصال فولاد سخت کاری شده و شیشه که منجر به شکست شیشه خواهد شد استفاده می‌شود، این واشر ها وظیفه حفاظت شیشه در مقابل فولاد را بر عهده دارند و بین شیشه و قطعات فولادی قرار گرفته و از شیشه محافظت می‌نمایند.
+
+</p>
+
+<p style="font-family:  vazirgl; font-size: 15px;">پس از قرار گیری شیشه در محل خود، از قطعات کلاهک استفاده می‌شود که وظیفه ایجاد اتصال و فیکس نمودن شیشه را انجام می دهد. در آخر هندریل ها به انتخاب کارفرما انتخاب شده و بر روی شیشه قرار می‌گیرند.</p>
+</div>
+
+
+
+  <!-- گالری عکس ها -->
+ <div class="container mt-5">
+  <div class="row">
+    <div class="col-6 col-md-4 mb-3">
+      <img src="./public/img/i1.png" class="img-fluid" alt="عکس 1" />
+    </div>
+    <div class="col-6 col-md-4 mb-3">
+      <img src="./public/img/i2.png" class="img-fluid" alt="عکس 2" />
+    </div>
+    <div class="col-6 col-md-4 mb-3">
+      <img src="./public/img/i3.png" class="img-fluid" alt="عکس 3" />
+    </div>
+    <div class="col-6 col-md-4 mb-3">
+      <img src="./public/img/i4.png" class="img-fluid" alt="عکس 4" />
+    </div>
+    <div class="col-6 col-md-4 mb-3">
+      <img src="./public/img/i5.png" class="img-fluid" alt="عکس 5" />
+    </div>
+    <div class="col-6 col-md-4 mb-3">
+      <img src="./public/img/i6.png" class="img-fluid" alt="عکس 6" />
+    </div>
+  </div>
+</div>
+
+
+</div>
+
+
+
+<div class="container-fluid mt-5 rounded p-5 text-end bg-primary bg-opacity-10">
+  <!-- h5 اول -->
+  <h5 style="font-family: vazirbold;">هندریل چیست</h5>
+  <p style="font-family:  vazirgl; font-size: 15px;">هندریل یا دست انداز ریلی است که بر روی پایه، دیوار و یا نرده های شیشه ای نصب و ثابت می‌شود. از هندریل به عنوان تکیه گاه یا راهنما استفاده می شود تا در هنگام پیاده روی و بالا یا پایین رفتن از پله باعث حفظ تعادل شود.
+
+  </p>
+  <p style="font-family:  vazirgl; font-size: 15px;">هندریل های استفاده شده در نرده های شیشه ای از جنس آلومینیوم می باشد و مانند تصاویر زیر دارای انواع مختلفی می باشد که با توجه به نوع معماری قابل تغییر است.
+</p>
+
+
+  <!-- فاصله 30px -->
+  <h5 class="mt-4" style="font-family: vazirbold;">مزایای هندریل آلومینیومی</h5>
+
+  <!-- لیست ساده -->
+  <ul class="mb-4 ps-3" style="font-family:  vazirgl; font-size: 15px;">
+    <li>سبک بودن.</li>
+    <li>ضد زنگ بودن.</li>
+    <li>تنوع شکل و رنگ.</li>
+    <li>ماندگاری بالا مخصوصا در مناطق مرطوب (پنج برابر آهن و استیل).</li>
+    <li>قابل تعویض و بازیافت.</li>
+  </ul>
+<p style="font-family:  vazirgl; font-size: 15px;">همچنین انواع مختلفی از براکت های اتصال لوله های استیل به شیشه نیز در این مجموعه وجود دارند. که می‌توانید با انتخاب آنها تلفیق زیبایی از شیشه و لوله استیل به عنوان دست انداز ایجاد نمایید.
+
+</p>
+  <!-- سه عکس وسط چین -->
+  <div class="row mb-3">
+    <div class="col-12 col-md-4 mb-3 mb-md-0">
+      <img src="./public/img/بیرنگ3.png" alt="عکس 1" class="img-fluid rounded mx-auto d-block" />
+    </div>
+    <div class="col-12 col-md-4 mb-3 mb-md-0">
+      <img src="./public/img/بیرنگ2.png" alt="عکس 2" class="img-fluid rounded mx-auto d-block" />
+    </div>
+    <div class="col-12 col-md-4">
+      <img src="./public/img/بیرنگ1.png" alt="عکس 3" class="img-fluid rounded mx-auto d-block" />
+    </div>
+  </div>
+
+  <!-- توضیحات -->
+  <p style="font-family:  vazirgl; font-size: 15px;">شرکت مانا نما با تجربه ای در حدود 10 سال در زمینه اجرای سیستم های مدرن نرده های شیشه ای روش های مختلفی جهت نصب و اجرای این سیستم ها را به اجرا در آورده و در پروژه های متعدد خود در خدمت معماران و کارفرمایان خود تجربه و خدمتی ماندگار بر جا گذاشته است و از سرمایه های ماندگار این مجموعه تداوم همکاری با کارفرمایان گرامی می باشد که بی شک از مهمترین سرمایه های هر مجموعه ای می باشد .
+
+  </p>
+
+  <p style="font-family: vazirgl; font-size: 15px;">قیمت کل هر یک از جانپناه های شیشه را در صفحه قیمت نرده شیشه ای مشاهده نمایید.
+
+  </p>
+  <p style="font-family:  vazirgl; font-size: 15px;">به منظور دریافت مشاوره و دیتیل های اجرایی می توانید با ما تماس حاصل فرمایید.
+
+</p>
+
+</div>
+
+
+
+ <div class="container">
+    <div class="text-end mb-3 title-with-line">
+      <h5 class="m-4 mt-5" style="font-family: vazirbold;">پروژه های نرده شیشه ای فیکس پوینت </h5>
+      <div class="line-light mt-4"></div>
+    </div>
+ </div>
+
+
+
+<div class="container py-4">
+  <div class="row no-gutters">
+
+    <div class="col-4">
+      <div class="image-container" data-bs-toggle="modal" data-bs-target="#modal1">
+        <img src="./public/img/sl1.png" alt="عکس 1" />
+        <button type="button" class="btn btn-primary image-btn" data-bs-toggle="modal" data-bs-target="#modal1" onclick="event.stopPropagation()" style="font-family: vazirmedium;">
+          پروژه ساختمان مسکونی قیطریه
+
+        </button>
+      </div>
+    </div>
+
+    <div class="col-4" >
+      <div class="image-container" data-bs-toggle="modal" data-bs-target="#modal2">
+        <img src="./public/img/sl2.png" alt="عکس 2" />
+        <button type="button" class="btn btn-primary image-btn" data-bs-toggle="modal" data-bs-target="#modal2" onclick="event.stopPropagation()" style="font-family: vazirmedium;">
+          ویلای خانه افرا
+
+        </button>
+      </div>
+    </div>
+
+    <div class="col-4">
+      <div class="image-container" data-bs-toggle="modal" data-bs-target="#modal3">
+        <img src="./public/img/sl3.png" alt="عکس 3" />
+        <button type="button" class="btn btn-primary image-btn" data-bs-toggle="modal" data-bs-target="#modal3" onclick="event.stopPropagation()">
+          کتابخانه و مرکز اسناد علمی و اطلاع رسانی دانشگاه علم و صنعت ایران
+
+        </button>
+      </div>
+    </div>
+
+    <!-- ردیف دوم -->
+    <div class="col-4 mt-2">
+      <div class="image-container" data-bs-toggle="modal" data-bs-target="#modal4">
+        <img src="./public/img/sl4.png" alt="عکس 4" />
+        <button type="button" class="btn btn-primary image-btn" data-bs-toggle="modal" data-bs-target="#modal4" onclick="event.stopPropagation()">
+          پروژه شخصی ویلای ماوی
+
+        </button>
+      </div>
+    </div>
+
+    <div class="col-4 mt-2">
+      <div class="image-container" data-bs-toggle="modal" data-bs-target="#modal5">
+        <img src="./public/img/sl5.png" alt="عکس 5" />
+        <button type="button" class="btn btn-primary image-btn" data-bs-toggle="modal" data-bs-target="#modal5" onclick="event.stopPropagation()">
+          خانه شماره بیست 20
+
+        </button>
+      </div>
+    </div>
+
+    <div class="col-4 mt-2">
+      <div class="image-container" data-bs-toggle="modal" data-bs-target="#modal6">
+        <img src="./public/img/sl6.png" alt="عکس 6" />
+        <button type="button" class="btn btn-primary image-btn" data-bs-toggle="modal" data-bs-target="#modal6" onclick="event.stopPropagation()">
+          ویلای مدرن شهرک دریاچه لواسان
+
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- مودال‌ها -->
+
+<div class="modal fade" id="modal1" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4">
+      <div class="modal-header border-0">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="بستن"></button>
+      </div>
+      <div class="modal-body p-0">
+        <img src="./public/img/sl1.png" alt="عکس بزرگ 1" class="img-fluid rounded-4 w-100" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modal2" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4">
+      <div class="modal-header border-0">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="بستن"></button>
+      </div>
+      <div class="modal-body p-0">
+        <img src="./public/img/sl2.png" alt="عکس بزرگ 2" class="img-fluid rounded-4 w-100" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modal3" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4">
+      <div class="modal-header border-0">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="بستن"></button>
+      </div>
+      <div class="modal-body p-0">
+        <img src="./public/img/sl3.png" alt="عکس بزرگ 3" class="img-fluid rounded-4 w-100" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modal4" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4">
+      <div class="modal-header border-0">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="بستن"></button>
+      </div>
+      <div class="modal-body p-0">
+        <img src="./public/img/sl4.png" alt="عکس بزرگ 4" class="img-fluid rounded-4 w-100" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modal5" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4">
+      <div class="modal-header border-0">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="بستن"></button>
+      </div>
+      <div class="modal-body p-0">
+        <img src="./public/img/sl5.png" alt="عکس بزرگ 5" class="img-fluid rounded-4 w-100" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modal6" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content rounded-4">
+      <div class="modal-header border-0">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="بستن"></button>
+      </div>
+      <div class="modal-body p-0">
+        <img src="./public/img/sl6.png" alt="عکس بزرگ 6" class="img-fluid rounded-4 w-100" />
+      </div>
+    </div>
+  </div>
+</div>
+  
+
+
+
+
+
+<div class="container-fluid video-container" style="height: 100vh; margin-top: 50px; padding: 50px;">
+    <div class="ratio ratio-16x9  ">
+      <iframe src="https://www.aparat.com/video/video/embed/videohash/iLlSI/vt/frame" title="ویدیو" allowfullscreen></iframe>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

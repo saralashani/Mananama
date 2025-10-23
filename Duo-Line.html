@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./node_modules/bootstrap/dist/css/bootstrap.min.css">
+
+<style>
+ .menu-placeholder {
+      height: 150px; /* فقط ارتفاع ثابت */
+    }
+
+  
+    /* عکس تمام صفحه */
+    .full-image {
+  width: 100%;
+  height: 90vh;
+    background-image: url(./public/img/image.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover; 
+    
+      position: relative;
+    }
+
+   
+   .overlay-text {
+    position: absolute;
+    bottom: 70px; /* پایین */
+    left: 50px;   /* سمت چپ */
+    color: white;
+    font-weight: normal;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeMoveUp 1.5s ease forwards;
+    animation-delay: 1s; /* تاخیر ۱ ثانیه */
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  @keyframes fadeMoveUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .scale-on-hover {
+    transition: transform 0.5s ease;
+  }
+  .scale-on-hover:hover {
+    transform: scale(1.1);
+  }
+
+
+
+  @media (max-width: 576px) {
+  p.display-4 {
+    font-size: 1.75rem;
+  }
+}
+
+
+ .row.no-gutters {
+    margin-right: 0;
+    margin-left: 0;
+  }
+  .row.no-gutters > [class*='col-'] {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .image-container {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    height: 220px;
+  }
+
+
+
+  /* اسکیل عکس روی هاور */
+   .scale-img {
+      transition: transform 1s ease;
+      
+    }
+    .scale-img:hover {
+      transform: scale(1.1); /* بزرگ شدن هنگام هاور */
+    }
+
+
+
+      @font-face {
+        font-family: vazirmatn;
+        src: url(./public/font/Vazirmatn-Black.ttf);
+        src: url(./public/font/Vazirmatn-Bold.ttf);
+        src: url(./public/font/Vazirmatn-ExtraBold.ttf);
+        src: url(./public/font/Vazirmatn-ExtraLight.ttf);
+        src: url(./public/font/Vazirmatn-Light.ttf);
+        src: url(./public/font/Vazirmatn-Medium.ttf);
+        src: url(./public/font/Vazirmatn-Regular.ttf);
+        src: url(./public/font/Vazirmatn-SemiBold.ttf);
+        src: url(./public/font/Vazirmatn-Thin.ttf);
+        
+      }
+
+     
+   
+@font-face {
+  font-family: vazirgl;
+  src: url(./public/font/Vazirmatn-Regular.ttf);
+}
+
+   
+@font-face {
+  font-family: vazirbold;
+  src: url(./public/font/Vazirmatn-Bold.ttf);
+}
+     
+
+ 
+ 
+  
+ 
+  
+
+  
+</style>
+</head>
+<body dir="rtl">
+    
+
+<div class="menu-placeholder"></div>
+
+  <!-- عکس تمام صفحه با متن h1 سمت چپ -->
+  <div class="full-image">
+   
+    <h1 class="overlay-text"> نرده شیشه ای دو خطی Duo-Line</h1>
+  </div>
+
+
+<div class="container mt-5 pt-5">
+  <div class="row align-items-center justify-content-between flex-column  flex-md-row">
+    
+    <!-- سمت راست: عنوان -->
+    <div class="col-md-6 flex-column text-end mb-3 mb-md-0" style="font-family: vazirbold;">
+      <h1 class="h3" > نرده شیشه ای دو خطی Duo-Line
+
+ 
+</h1>
+    </div>
+    
+    <!-- سمت چپ: دکمه وسط‌چین در موبایل -->
+    <div class="col-md-6 flex-column text-start text-md-start text-center">
+      <a href="#" class="btn btn-primary px-4 py-2">
+        مشاوره رایگان و ثبت سفارش
+      </a>
+    </div>
+
+  </div>
+</div>
+
+
+
+
+<div class="container-fluid bg-primary bg-opacity-10 py-5" style="margin-top: 50px;">
+  <div class="container text-right">
+    <h3 class="mb-3" style="font-family: vazirbold;"> معرفی سیستم نرده شیشه ای دو خطی
+
+</h3>
+<p class="mb-4" style="font-family: vazirgl; font-size: 15px;">  
+حفاظ شیشه ای دو لاین Duo-Line یک محصول بسیار مناسب و کاربردی در بین محصولات نرده های شیشه ای می باشد، زمانی که پروژه شما به یک فرم مدولار و متقارن، با لبه‌هایی زیبا نیاز دارد می توانید از این نوع نرده شیشه ای استفاده نمایید.
+</p>
+    
+<h3 class="mt-4 " style="font-family: vazirbold;" >مزایا</h3>
+<p class="mt-2" style="font-family: vazirgl;">پایه های این محصول به صورت دو خط موازی تعریف شده است و به عنوان یک المان محیطی با تعریف یک فرم بصری خاص جایگاه مناسبی در فضاهای داخلی و بیرونی پروژه های مینیمال و مدرن امروزی می تواند داشته باشد و به فرم و کانسپت معماری شما در جهت هر چه بیشتر نمایاندن خطوط و مدول های بکار رفته کمک نماید. این پایه‌ها دارای نصب سریع و راحت هستند و به شما این امکان را می دهند که متراژ قابل توجهی را در مدت زمان بسیار کمی نصب نمایید و در هزینه های جاری خود صرفه جویی نمایید.
+
+</p>
+<p class="mt-2" style="font-family: vazirgl;">نرده شیشه ای Duo-Line از لحاظ اقتصادی کاملا به صرفه است. جنس پایه‌ های نگهدارنده این سیستم از آلومینیوم و قطعات متصل‌ کننده آن از آلیاژ با کیفیت تهیه شده است که هزینه تمام شده تهیه آن را پایین می‌آورد. همچنین پوشش رنگ الکترو استاتیک خاکستری رنگ آن در کنار استیل قرار میگیرد و نما و ترکیبی بسیار زیبا به وجود می آورد. رنگ های الکترواستاتیک اجرا شده بر روی قطعات این محصول بسیار مقاومت در برابر خراش است.
+
+</p>
+<h3 class="mt-3" style="font-family: vazirbold;">مکان های مناسب جهت نصب حفاظ شیشه ای دو خطی
+</h3>
+<p class="mt-2" style="font-family: vazirgl;" >این سیستم برای فضاهای داخلی و خارجی مکان‌ های مختلفی مانند ساختمان‌ ها، آپارتمان‌ ها ،ویلا ها ، مراکز تجاری و… مناسب می باشد. و کاربرد‌های مختلفی مانند جان‌پناه بالکن‌ها و نرده دارند.
+
+</p>
+<p class="mt-2" style="font-family: vazirgl;">مکان های مورد استفاده عبارت اند از:</p>
+<div>تراس.</div>
+<div>راه پله.</div>
+<div>اطراف استخر.</div>
+<div>روف گاردن.</div>
+<div>بالکن.</div>
+
+ 
+
+    <div class="container mt-5" >
+    <div class="row g-3">
+      <div class="col-12 col-md-4" >
+        <img src="./public/img/dou-line/ghab-tooshi-1 (1).png" alt="عکس 3" class="img-fluid  scale-img" style="width: 400px;"/>
+      </div>
+      <div class="col-12 col-md-4">
+        <img src="./public/img/dou-line/شیشه دو خطی ادیت شده.png" alt="عکس 3" class="img-fluid  scale-img" style="width: 400px;" />
+      </div>
+    
+    </div>
+  </div>
+  </div>
+
+</div>
+
+  
+<div class="container">
+  <h3 class="mt-5" style="font-family: vazirbold;">اجزای سیستم نرده شیشه ای دو لاین</h3>
+
+<div class="mt-3" style="font-family: vazirgl;">قطعات اتصال به کف.</div>
+<div class="mt-3" style="font-family: vazirgl;">پایه های اصلی نگهدارنده.</div>
+<div class="mt-3" style="font-family: vazirgl;"> درپوش قطعات اتصال به کف.</div>
+<div class="mt-3" style="font-family: vazirgl;"> قطعات اتصال پایه و شیشه.</div>
+</div>
+
+
+
+
+ <div class="container mt-4">
+      <!-- ردیف اول تصاویر -->
+      <div class="row">
+        <div class="col-lg-3 col-md-4 col-sm-6 col-12 mb-4">
+          <img src="./public/img/dou-line/اجزای سیستم1.png" class="img-fluid rounded" alt="تصویر ۱">
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 col-12 mb-4">
+          <img src="./public/img/dou-line/اجزای سیستم2.png" class="img-fluid rounded" alt="تصویر ۲">
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 col-12 mb-4">
+          <img src="./public/img/dou-line/اجزای سیستم 3.png" class="img-fluid rounded" alt="تصویر ۳">
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 col-12 mb-4">
+          <img src="./public/img/dou-line/اجزای سیستم 4.png" class="img-fluid rounded" alt="تصویر ۴">
+        </div>
+      </div>
+      <!-- ردیف دوم تصاویر -->
+      <div class="row">
+        <div class="col-lg-3 col-md-4 col-sm-6 col-12 mb-4">
+          <img src="./public/img/dou-line/اجزای سیستم5.png" class="img-fluid rounded" alt="تصویر ۵">
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 col-12 mb-4">
+          <img src="./public/img/dou-line/اجزای سیستم6.png" class="img-fluid rounded" alt="تصویر ۶">
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 col-12 mb-4">
+          <img src="./public/img/dou-line/اجزای سیستم7.png" class="img-fluid rounded" alt="تصویر ۷">
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 col-12 mb-4">
+          <img src="./public/img/dou-line/اجزای سیستم8.png" class="img-fluid rounded" alt="تصویر ۸">
+        </div>
+      </div>
+    </div>
+ 
+
+
+
+ <div class="container-fluid  bg-primary bg-opacity-10 mt-5 py-4">
+  <div class="container-fluid text-end">
+    <!-- تیتر -->
+    <h3 class="mb-4" style="font-family: vazirbold;">مشخصات فنی اجزای سیستم</h3>
+<p class="mt-3" style="font-family: vazirgl;">قطعات این محصول از آلومینیوم آلیاژی 6063 ساخته می شوند که توسط روش های متختلف با بالاترین کیفیت طراحی و تولید شده اند.</p>
+    <!-- 4 عکس کنار هم -->
+    <div class="row p-3" >
+      <div class="col-12 col-md-4 py-3" >
+        <img src="./public/img/dou-line/مشخصات فنی 1.png" alt="عکس 1" class="img-fluid" style="width: 340px; height: 340px; ">
+      </div>
+      <div class="col-12 col-md-4 py-3">
+        <img src="./public/img/dou-line/مشخصات فنی2.png" alt="عکس 2" class="img-fluid" style="width: 340px; height: 340px;">
+      </div>
+      <div class="col-12 col-md-4 py-3">
+        <img src="./public/img/dou-line/مشخصات فنی 3.png" alt="عکس 3"  class="img-fluid" style="width: 340px; height: 340px;">
+      </div>
+      <div class="col-12 col-md-4 py-3">
+        <img src="./public/img/dou-line/مشخصات فنی 4.png" alt="عکس 4" class="img-fluid"  style="width: 340px; height: 340px;">
+        
+      </div>
+      <div class="col-12 col-md-4 py-3">
+        <img src="./public/img/dou-line/مشخصات فنی 5.png" alt="عکس 4" class="img-fluid" style="width: 340px; height: 340px;" >
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mt-3 p-5">
+    
+    <h3 class="mt-2" style="font-family: vazirbold;">مراحل و جزئیات نصب سیستم جان پناه شیشه ای Duo-Line</h3>
+    <div class="mt-2" style="font-family: vazirgl;">1- قطعه اتصال به کف توسط کاشت مهره های مکانیکی به کف متصل می شود. </div>
+    <div class="mt-2" style="font-family: vazirgl;">2- پایه اصلی بر روی قطعه نگهدارنده قرار میگیرد.
+
+</div>
+    <div class="mt-2" style="font-family: vazirgl;">3- پایه بر روی قطعه اتصال کف توسط پیچ های اتصال فیکس می شود.
+
+</div>
+    <div class="mt-2" style="font-family: vazirgl;">4- در پوش قطعه اتصال کف در مرحله بعد در جای خود قرا می گیرد.
+
+</div>
+    <div class="mt-2" style="font-family: vazirgl;">5- قطعات اتصال پایه به شیشه بر روی پایه ها نصب می شوند.
+
+</div>
+    <div class="mt-2" style="font-family: vazirgl;">6- در مرحله آخر شیشه های در محل خود قرار گرفته و فیکس می شوند.و سپس هندریل ها بر روی آنها نصب می شود.
+
+</div>
+</div>
+
+
+
+<div class="container mt-4">
+      <!-- ردیف اول تصاویر -->
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3">
+        <div class="col mb-4">
+          <img src="./public/img/dou-line/مراحل نصب 1.png" class="img-fluid rounded" alt="تصویر ۱">
+        </div>
+        <div class="col mb-4">
+          <img src="./public/img/dou-line/مراحل نصب 2.png" class="img-fluid rounded" alt="تصویر ۲">
+        </div>
+        <div class="col mb-4">
+          <img src="./public/img/dou-line/مراحل نصب 3.png" class="img-fluid rounded" alt="تصویر ۳">
+        </div>
+      </div>
+      <!-- ردیف دوم تصاویر -->
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3">
+        <div class="col mb-4">
+          <img src="./public/img/dou-line/مراحل نصب 4.png" class="img-fluid rounded" alt="تصویر ۴">
+        </div>
+        <div class="col mb-4">
+          <img src="./public/img/dou-line/مراحل نصب 5.png" class="img-fluid rounded" alt="تصویر ۵">
+        </div>
+        <div class="col mb-4">
+          <img src="./public/img/dou-line/مراحل نصب 6.png" class="img-fluid rounded" alt="تصویر ۶">
+        </div>
+      </div>
+    </div>
+
+
+    <div class="container">
+        <p class="mt-5" style="font-family: vazirgl;">شرکت مانا نما با تجربه ای در حدود 10 سال در زمینه اجرای سیستم های مدرن نرده های شیشه ای روش های مختلفی جهت نصب و اجرای این سیستم ها را به اجرا در آورده و در پروژه های متعدد خود در خدمت معماران و کارفرمایان خود تجربه و خدمتی ماندگار بر جا گذاشته است و از سرمایه های ماندگار این مجموعه تداوم همکاری با کارفرمایان گرامی می باشد که بی شک از مهمترین سرمایه های هر مجموعه ای می باشد.
+
+        </p>
+        <p class="mt-2" style="font-family: vazirgl;">به منظور دریافت مشاوره و دیتایل های اجرایی می توانید با ما تماس حاصل فرمایید.
+
+</p>
+        <p class="mt-2" style="font-family: vazirgl;">برای بازدید از پروژه های در حال اجرا از صفحه اینستاگرام مانا نما بازدید فرمایید.
+
+</p>
+    </div>
+  
+    <script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
